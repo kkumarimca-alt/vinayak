@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Course Learning</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            color: #073947;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Header */
+        .site-header {
+            background: #fff;
+            border-bottom: 1px solid #d9e3e7;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 130px 1fr 420px 200px;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+        }
+
+        /* Brand */
+        .brand-mark {
+            width: 110px;
+            height: 28px;
+        }
+
+        /* Search */
+        .search-wrap {
+            display: flex;
+            align-items: center;
+        }
+
+        .search {
+            width: 100%;
+            max-width: 560px;
+            padding: 12px 18px;
+            border-radius: 26px;
+            border: 2px solid #d9d9d9;
+            outline: none;
+            font-size: 15px;
+            background: #fff;
+            box-shadow: none;
+        }
+
+        .search::placeholder {
+            color: #9aa6ad;
+        }
+
+        /* Navigation */
+        .main-nav {
+            display: flex;
+            gap: 16px;
+            justify-self: start;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: #0b4f78;
+            padding: 6px 6px;
+        }
+
+        /* Auth buttons */
+        .auth {
+            display: flex;
+            gap: 10px;
+            justify-self: end;
+            align-items: center;
+            margin-right: -70px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 10px 14px;
+            border-radius: 12px;
+        }
+
+        .btn-outline {
+            background: #0b6b4a;
+            border: 2px solid #0b6b4a;
+            color: white;
+        }
+
+        .btn-primary {
+            background: #0b6b4a;
+            color: white;
+        }
+
+        :root {
+            --max-width: 1100px;
+            --page-pad: 36px;
+            --green: #197b43;
+            --muted: #6f777b;
+            --text: #08131a;
+            --card-border: rgba(0, 0, 0, 0.35);
+            --soft-border: rgba(0, 0, 0, 0.08);
+            --radius: 18px;
+            --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            --font-strong: "Montserrat", "Poppins", sans-serif;
+        }
+
+        /* Base reset */
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: #fff;
+            line-height: 1.6;
+        }
+
+        /* Utility container */
+        .container {
+            width: 92%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: var(--page-pad) 0;
+        }
+
+        /* Narrow container for long text */
+        .container.narrow {
+            max-width: 780px;
+        }
+
+        /* Section headings */
+        .section-title {
+            text-align: center;
+            font-family: var(--font-strong);
+            font-weight: 700;
+            font-size: 28px;
+            margin: 6px 0 8px;
+        }
+
+        .sub-title {
+            text-align: center;
+            font-family: var(--font-strong);
+            font-weight: 700;
+            font-size: 26px;
+            margin: 8px 0 18px;
+        }
+
+        .centered {
+            text-align: center;
+        }
+
+        /* Lead paragraph */
+        .lead {
+            text-align: center;
+            color: var(--muted);
+            margin: 6px 0 22px;
+        }
+
+        /* CONTACT CARD */
+        .contact-card {
+            width: 360px;
+            margin: 18px auto 36px;
+            padding: 26px;
+            border-radius: 18px;
+            border: 1px solid var(--card-border);
+            background: #fff;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+            text-align: left;
+        }
+
+        .contact-card p {
+            margin: 10px 0;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .contact-card a {
+            color: #0e6aa6;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .contact-card .help {
+            display: inline-block;
+            margin-top: 6px;
+            font-weight: 700;
+            color: #0e6aa6;
+        }
+
+        /* OFFICES GRID */
+        .offices-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 36px;
+            align-items: start;
+            margin-top: 6px;
+            padding-bottom: 24px;
+        }
+
+        .office {
+            text-align: center;
+        }
+
+        .office-figure {
+            width: 100%;
+            margin: 0 auto 18px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--soft-border);
+            max-width: 520px;
+        }
+
+        .office-figure img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .office-name {
+            margin: 6px 0 0;
+            font-size: 20px;
+            font-weight: 700;
+            font-family: var(--font-strong);
+        }
+
+        /* ORIGINS SECTION */
+        .origins-text {
+            margin-top: 10px;
+            color: var(--text);
+            font-weight: 400;
+            font-size: 16px;
+        }
+
+        .origins-text p {
+            margin: 18px 0;
+            line-height: 1.9;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .offices-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 28px;
+            }
+
+            .office-figure img {
+                height: 280px;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .container {
+                width: 94%;
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .offices-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .office-figure img {
+                height: 220px;
+            }
+
+            .contact-card {
+                width: 100%;
+                max-width: 480px;
+                padding: 20px;
+            }
+
+            .section-title {
+                font-size: 22px;
+            }
+
+            .sub-title {
+                font-size: 20px;
+            }
+        }
+
+        /* Accessibility focus styles */
+        a:focus,
+        button:focus {
+            outline: 4px solid rgba(14, 106, 166, 0.14);
+            outline-offset: 4px;
+            border-radius: 6px;
+        }
+         /* Footer styles */
+        .site-footer {
+            background: #0b6b4a;
+            color: #fff;
+            padding: 48px 0 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 32px;
+            align-items: start;
+        }
+
+        .footer-col h4 {
+            font-family: "Montserrat", "Poppins", sans-serif;
+            font-weight: 700;
+            margin: 0 0 18px;
+            font-size: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-col li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            color: #f6f6f6;
+            text-decoration: none;
+            font-weight: 600;
+            opacity: 0.95;
+            transition: opacity .15s ease;
+        }
+
+        .footer-col a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        /* Responsive footer */
+        @media (max-width: 1100px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .site-footer {
+                padding-bottom: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <svg class="brand-mark" viewBox="0 0 100 24" aria-hidden="true">
+                    <g fill="#1AA154">
+                        <circle cx="10" cy="12" r="8"></circle>
+                        <text x="28" y="17" font-family="Poppins, system-ui, sans-serif" font-weight="700"
+                            font-size="12" fill="#1AA154">webwave</text>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="search-wrap">
+                <input class="search" type="search" placeholder="Search courses" aria-label="Search courses">
+            </div>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="course.html">Courses</a>
+                <a class="nav-link" href="live.html">Live Learning</a>
+                <a class="nav-link" href="plan.html">Plans & Pricing</a>
+                <a class="nav-link" href="about.html">About</a>
+                <a class="nav-link" href="contact.html">Contact</a>
+            </nav>
+
+            <div class="auth">
+                <button id="open-login" class="btn btn-outline">Log In</button>
+                <button id="open-signup" class="btn btn-primary">Sign Up</button>
+            </div>
+        </div>
+    </header>
+    <main class="page">
+
+        <!-- CONTACT -->
+        <section class="contact-section">
+            <div class="container">
+                <h1 class="section-title">Contact us</h1>
+                <p class="lead">The quickest way to get in touch with us is by using the contact information below.</p>
+
+                <div class="contact-card" role="region" aria-label="Contact information">
+                    <p><strong>Contact:</strong> <a href="tel:+281738926">281738926</a></p>
+                    <p><strong>Email:</strong> <a href="mailto:support@webwave.cpm">support@webwave.cpm</a></p>
+                    <p><a class="help" href="#">Help Centre</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUR OFFICE -->
+        <section class="offices-section">
+            <div class="container">
+                <h2 class="sub-title">Our Office</h2>
+
+                <div class="offices-grid" role="list" aria-label="Offices">
+                    <article class="office" role="listitem">
+                        <figure class="office-figure">
+                            <img src="office-locations-mumbai.jpg" alt="Mumbai office building">
+                        </figure>
+                        <h3 class="office-name">Mumbai, India</h3>
+                    </article>
+
+                    <article class="office" role="listitem">
+                        <figure class="office-figure">
+                            <img src="Gurgaon-480x350.png"
+                                alt="San Francisco office building">
+                        </figure>
+                        <h3 class="office-name">San Francisco, CA</h3>
+                    </article>
+
+                    <article class="office" role="listitem">
+                        <figure class="office-figure">
+                            <img src="san-francisco-460x350.jpeg" alt="Gurgaon office building">
+                        </figure>
+                        <h3 class="office-name">Gurgaon, India</h3>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUR ORIGINS -->
+        <section class="origins-section">
+            <div class="container narrow">
+                <h2 class="sub-title centered">Our origins</h2>
+
+                <div class="origins-text">
+                    <p>Growing up in a small Turkish village, Udemy founder Eren Bali had few educational opportunities
+                        — until he got a computer. Fueled by his dream to compete in mathematics, he used the internet
+                        to learn his way to a silver medal in the International Math Olympiad.</p>
+
+                    <p>After learning online changed his life, Eren partnered with co-founders Oktay Caglar and Gagan
+                        Biyani to achieve a common goal: to make quality education accessible to all.</p>
+                </div>
+            </div>
+        </section>
+</main>
+ <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact us</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Investors</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>In- Demand careers</h4>
+                <ul>
+                    <li><a href="#">Data Scientist</a></li>
+                    <li><a href="#">Full Stack Web Developer</a></li>
+                    <li><a href="#">Cloud Engineer</a></li>
+                    <li><a href="#">Project Manager</a></li>
+                    <li><a href="#">Game Developer</a></li>
+                    <li><a href="#">See all Career Accelerators</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Subjects</h4>
+                <ul>
+                    <li><a href="#">AI</a></li>
+                    <li><a href="#">Cloud computing</a></li>
+                    <li><a href="#">Code foundations</a></li>
+                    <li><a href="#">Computer science</a></li>
+                    <li><a href="#">Cybersecurity</a></li>
+                    <li><a href="#">Data analytics</a></li>
+                    <li><a href="#">Data science</a></li>
+                    <li><a href="#">Data visualization</a></li>
+                    <li><a href="#">Developer tools</a></li>
+                    <li><a href="#">DevOps</a></li>
+                    <li><a href="#">Game development</a></li>
+                    <li><a href="#">Web development</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Discover Webwave</h4>
+                <ul>
+                    <li><a href="#">Get the app</a></li>
+                    <li><a href="#">Teach on webwave</a></li>
+                    <li><a href="#">Plans and Pricing</a></li>
+                    <li><a href="#">Affiliate</a></li>
+                    <li><a href="#">Help and Support</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Legal & Accessibility</h4>
+                <ul>
+                    <li><a href="#">Accessibility statement</a></li>
+                    <li><a href="#">Privacy policy</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                    <li><a href="#">Terms</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

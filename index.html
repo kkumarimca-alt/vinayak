@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Course learning Platform</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            color: #073947;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Header */
+        .site-header {
+            background: #fff;
+            border-bottom: 1px solid #d9e3e7;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 130px 1fr 420px 200px;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+        }
+
+        /* Brand */
+        .brand-mark {
+            width: 110px;
+            height: 28px;
+        }
+
+        /* Search */
+        .search-wrap {
+            display: flex;
+            align-items: center;
+        }
+
+        .search {
+            width: 100%;
+            max-width: 560px;
+            padding: 12px 18px;
+            border-radius: 26px;
+            border: 2px solid #d9d9d9;
+            outline: none;
+            font-size: 15px;
+            background: #fff;
+            box-shadow: none;
+        }
+
+        .search::placeholder {
+            color: #9aa6ad;
+        }
+
+        /* Navigation */
+        .main-nav {
+            display: flex;
+            gap: 16px;
+            justify-self: start;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: #0b4f78;
+            padding: 6px 6px;
+        }
+
+        /* Auth buttons */
+        .auth {
+            display: flex;
+            gap: 10px;
+            justify-self: end;
+            align-items: center;
+            margin-right: -40px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 10px 14px;
+            border-radius: 12px;
+        }
+
+        .btn-outline {
+            background: #0b6b4a;
+            border: 2px solid #0b6b4a;
+            color: white;
+        }
+
+        .btn-primary {
+            background: #0b6b4a;
+            color: white;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(180deg, #39a1df 0%, #2b98d6 100%);
+            padding: 48px 16px;
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 28px;
+            align-items: center;
+            min-height: calc(100vh - 90px);
+        }
+
+        /* Left column (text) */
+        .hero-left h1 {
+            color: #fff;
+            font-size: 56px;
+            line-height: 1.02;
+            letter-spacing: -0.02em;
+            margin: 0 0 14px 0;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            color: #f6fbff;
+            font-size: 18px;
+            margin-bottom: 26px;
+            font-weight: 600;
+        }
+
+        /* CTA button */
+        .btn-cta {
+            background: #1f7a3f;
+            color: #fff;
+            border-radius: 22px;
+            padding: 18px 34px;
+            font-size: 18px;
+            box-shadow: 0 8px 0 rgba(0, 0, 0, 0.06);
+        }
+
+        /* Right column (illustration) */
+        .hero-right {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            height: 420px;
+        }
+
+        .hero-ill {
+            width: 100%;
+            height: 100%;
+            max-width: 420px;
+        }
+
+        /* Rounded bottom border similar to screenshot */
+        .hero::after {
+            content: "";
+            display: block;
+            margin-top: 10px;
+            height: 6px;
+            background: rgba(0, 0, 0, 0.08);
+            border-radius: 50%;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .header-inner {
+                grid-template-columns: 110px 1fr 120px;
+            }
+
+            .main-nav {
+                display: none;
+            }
+
+            .hero-inner {
+                grid-template-columns: 1fr;
+                padding: 18px;
+                gap: 18px;
+                min-height: auto;
+            }
+
+            .hero-right {
+                height: 320px;
+                order: 2;
+            }
+
+            .hero-left {
+                order: 1;
+            }
+
+            .hero-left h1 {
+                font-size: 40px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .header-inner {
+                grid-template-columns: 1fr auto;
+                gap: 8px;
+                padding: 12px;
+            }
+
+            .search {
+                max-width: 320px;
+            }
+
+            .auth {
+                gap: 8px;
+            }
+
+            .hero-left h1 {
+                font-size: 28px;
+            }
+
+            .subtitle {
+                font-size: 15px;
+            }
+
+            .btn-cta {
+                padding: 14px 18px;
+                font-size: 16px;
+            }
+        }
+
+        /* Overlay & modals */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 180ms ease;
+        }
+
+        .overlay.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* modal container */
+        .modal {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 600;
+            padding: 24px;
+            pointer-events: none;
+        }
+
+        .modal .modal-panel {
+            width: min(1100px, 96%);
+            max-width: 1100px;
+            background: linear-gradient(180deg, #05608f 0, #0b4f78 100%);
+            color: #fff;
+            border-radius: 14px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+            padding: 26px;
+            transform: translateY(12px);
+            opacity: 0;
+            transition: transform 200ms ease, opacity 200ms ease;
+            pointer-events: auto;
+        }
+
+        .modal.open .modal-panel {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* close button */
+        .modal-close {
+            position: absolute;
+            right: 18px;
+            top: 14px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* modal layout */
+        .modal-inner {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .modal-left-graphic {
+            height: 420px;
+            border-radius: 12px;
+            background: url(login.png);
+            background-size: 100% 100%;
+        }
+
+        .modal-right h2 {
+            font-size: 26px;
+            margin-bottom: 16px;
+            font-weight: 800;
+        }
+
+        /* inputs */
+        .input-label {
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .input-label input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+        }
+
+        /* helpers */
+        .btn-full {
+            width: 100%;
+            border-radius: 28px;
+            padding: 14px;
+            background: #1f7a3f;
+            color: #fff;
+            font-weight: 800;
+        }
+
+        .divider {
+            margin: 18px 0;
+            color: rgba(255, 255, 255, 0.85);
+            text-align: center;
+        }
+
+        .socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background: #fff;
+            color: #000;
+            border: none;
+        }
+
+        .switch {
+            margin-top: 12px;
+            color: #e6fff0;
+        }
+
+        .switch a {
+            color: #bff0d0;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        /* initial hidden state */
+        .hidden {
+            display: none;
+        }
+
+        /* responsive */
+        @media (max-width: 920px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-left-graphic {
+                height: 260px;
+                background-size: contain;
+                margin: 0 auto;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            height: 100%;
+            font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            color: #082026;
+            background: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 18px;
+        }
+
+        /* Header */
+        .site-header {
+            border-bottom: 1px solid #e6e6e6;
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .header-grid {
+            display: grid;
+            grid-template-columns: 120px 1fr 420px 160px;
+            gap: 12px;
+            align-items: center;
+            padding: 14px 0;
+        }
+
+        .brand {
+            color: #1AA154;
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 26px;
+            border: 2px solid #e6e6e6;
+        }
+
+        .nav {
+            display: flex;
+            gap: 12px;
+            color: #0b4f78;
+            font-weight: 600;
+            justify-self: start;
+        }
+
+        .auth {
+            display: flex;
+            gap: 10px;
+            justify-self: end;
+        }
+
+        .btn {
+            border: none;
+            cursor: pointer;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-weight: 700;
+        }
+
+        .btn-outline {
+            background: #fff;
+            border: 2px solid #0b6b4a;
+            color: #0b6b4a;
+        }
+
+        .btn-primary {
+            background: #0b6b4a;
+            color: #fff;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(180deg, #39a1df 0%, #2b98d6 100%);
+            color: #fff;
+            padding: 44px 0 64px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .hero-copy h1 {
+            font-size: 48px;
+            line-height: 1.02;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .lead {
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .btn-cta {
+            background: #1f7a3f;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 22px;
+            font-size: 16px;
+        }
+
+        /* hero art */
+        .hero-art {
+            position: relative;
+            height: 420px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .arc {
+            width: 100%;
+            height: 100%;
+            max-width: 420px;
+        }
+
+        .person-rect {
+            position: absolute;
+            right: 36px;
+            bottom: -4px;
+            width: 220px;
+            height: 340px;
+            background: linear-gradient(#ffffff, #ffffff);
+            border-radius: 8px;
+            opacity: 0.98;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ----- CAROUSEL SECTION ----- */
+        .carousel-section {
+            padding: 32px 0 8px;
+        }
+
+        .section-head h2 {
+            font-size: 28px;
+            margin-bottom: 6px;
+            font-weight: 800;
+        }
+
+        .section-head .sub {
+            color: #4b5560;
+            margin-bottom: 16px;
+        }
+
+        /* hide native radio controls */
+        .hide-radio {
+            position: absolute;
+            left: -9999px;
+        }
+
+        /* structure */
+        .carousel-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .arrow {
+            width: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .arrow label {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 20px;
+            background: #111;
+            color: #fff;
+            font-size: 22px;
+            text-align: center;
+            line-height: 40px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .carousel {
+            flex: 1;
+            overflow: hidden;
+            padding: 16px;
+            border-radius: 14px;
+        }
+
+        .carousel {
+            animation: slide 6s ease-in-out infinite alternate;
+        }
+
+
+
+        @keyframes slide {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-200px);
+            }
+        }
+
+
+
+        .track {
+            display: flex;
+            width: 300%;
+            transition: transform 520ms cubic-bezier(.2, .9, .2, 1);
+            gap: 16px;
+        }
+
+        /* page holds 3 cards */
+        .page {
+            width: calc(100% / 3);
+            display: flex;
+            gap: 16px;
+        }
+
+        /* card */
+        .card {
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(5, 7, 10, 0.07);
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .media {
+            height: 160px;
+            background: #2b98d6;
+            border-radius: 16px 16px 0 0;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .card-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .card-body h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: #07121a;
+        }
+
+        .meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            background: #fff;
+            border: 1px solid rgba(5, 7, 10, 0.08);
+            padding: 6px 10px;
+            border-radius: 14px;
+            font-size: 13px;
+            color: #0b3b40;
+        }
+
+        /* placeholder person media variations */
+        .person-a {
+            background-image: url(IMG_20250702_143953_614-removebg-preview.png);
+            height: 300px;
+
+        }
+
+        .person-b {
+            background-image: url(IMG_20250702_143942_867.jpg);
+            height: 300px;
+        }
+
+        .person-c {
+            background-image: url(IMG_20250703_131408_323.jpg);
+            height: 300px;
+        }
+
+        .person-d {
+            background-image: url(IMG_20250703_131516_779.jpg);
+            height: 300px;
+        }
+
+        .person-e {
+            background-image: url(IMG_20250702_143953_614-removebg-preview.png);
+            height: 300px;
+        }
+
+        .person-f {
+            background-image: url(IMG_20250703_131516_779.jpg);
+            height: 300px;
+        }
+
+        .person-g {
+            background-image: url(IMG_20250702_143953_614-removebg-preview.png);
+            height: 300px;
+        }
+
+        .person-h {
+            background-image: url(IMG_20250703_131408_323.jpg);
+            height: 300px;
+        }
+
+        .person-i {
+            background-image: url(IMG_20250703_131516_779.jpg);
+            height: 300px;
+        }
+
+        /* DOTS */
+        .dots {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e6eef2;
+            cursor: pointer;
+            border: 2px solid #fff;
+            display: inline-block;
+        }
+
+        /* RADIO -> control track transform and arrows/dots highlight */
+        #slide1:checked~.carousel-wrap .track {
+            transform: translateX(0%);
+        }
+
+        #slide2:checked~.carousel-wrap .track {
+            transform: translateX(-33.3333%);
+        }
+
+        #slide3:checked~.carousel-wrap .track {
+            transform: translateX(-66.6666%);
+        }
+
+        /* arrows: show matching label */
+        #slide1:checked~.carousel-wrap .arrow-left .arrow-for-s1 {
+            display: inline-block;
+        }
+
+        #slide2:checked~.carousel-wrap .arrow-left .arrow-for-s2 {
+            display: inline-block;
+        }
+
+        #slide3:checked~.carousel-wrap .arrow-left .arrow-for-s3 {
+            display: inline-block;
+        }
+
+        #slide1:checked~.carousel-wrap .arrow-right .arrow-for-s1 {
+            display: inline-block;
+        }
+
+        #slide2:checked~.carousel-wrap .arrow-right .arrow-for-s2 {
+            display: inline-block;
+        }
+
+        #slide3:checked~.carousel-wrap .arrow-right .arrow-for-s3 {
+            display: inline-block;
+        }
+
+        /* dot highlight */
+        #slide1:checked~.dots .dot:nth-child(1) {
+            background: #0b6b4a;
+        }
+
+        #slide2:checked~.dots .dot:nth-child(2) {
+            background: #0b6b4a;
+        }
+
+        #slide3:checked~.dots .dot:nth-child(3) {
+            background: #0b6b4a;
+        }
+
+        /* Viewing Section (blue background area) */
+        .viewing-section {
+            background: var(--accent-blue);
+            padding: 28px 16px 56px;
+            display: flex;
+            justify-content: center;
+            border-top: 6px solid rgba(255, 255, 255, 0.03);
+
+
+        }
+
+        .carousel1 {
+            width: 100%;
+            max-width: var(--max-width);
+            display: flex;
+            gap: 28px;
+            align-items: flex-start;
+            padding: 10px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+
+        }
+
+        /* hide scrollbar for modern browsers */
+        .carousel::-webkit-scrollbar {
+            height: 10px;
+        }
+
+        .carousel::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 10px;
+        }
+
+        .carousel {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Card */
+        .card {
+            background: #fff;
+            width: 360px;
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(3, 37, 77, 0.12);
+            flex: 0 0 auto;
+            /* keep width and prevent shrinking */
+            display: flex;
+            flex-direction: column;
+
+        }
+
+        /* Thumbnail area */
+        .thumb {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15));
+            overflow: hidden;
+        }
+
+        .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Card body */
+        .card-body {
+            padding: 18px 20px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .title {
+            font-size: 18px;
+            line-height: 1.15;
+            margin: 0;
+            font-weight: 700;
+            color: #111;
+        }
+
+        /* small author text */
+        .author {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* rating row */
+        .rating-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rating-score {
+            color: #000;
+            font-size: 16px;
+        }
+
+        .stars {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .star {
+            width: 18px;
+            height: 18px;
+            fill: var(--gold);
+            flex: 0 0 auto;
+        }
+
+        /* reviews count */
+        .reviews {
+            margin-left: 6px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* price row */
+        .price-row {
+            display: flex;
+            gap: 12px;
+            align-items: baseline;
+            margin-top: 6px;
+        }
+
+        .price-discount {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .price-original {
+            color: var(--muted);
+            text-decoration: line-through;
+            font-size: 14px;
+        }
+
+        /* CTA / pill */
+        .cta-row {
+            display: flex;
+            justify-content: center;
+            margin-top: 6px;
+        }
+
+        .pill1 {
+            background: green;
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 999px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.08) inset;
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 1100px) {
+            .card {
+                width: 320px;
+            }
+
+            .thumb {
+                height: 160px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .site-header h1 {
+                font-size: 20px;
+            }
+
+            .card {
+                width: 280px;
+            }
+
+            .thumb {
+                height: 140px;
+            }
+
+            .carousel {
+                gap: 18px;
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+        }
+
+        /* ----- SEARCH AREA & TAGS ----- */
+        .search-area {
+            padding: 28px 0;
+            text-align: center;
+        }
+
+        .search-large input {
+            width: 80%;
+            max-width: 900px;
+            padding: 18px 22px;
+            border-radius: 40px;
+            border: 2px solid #e6e6e6;
+        }
+
+        .tags {
+            margin-top: 14px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: #1f7a3f;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 24px;
+            border: none;
+        }
+
+        /* ----- FEATURE PANEL ----- */
+        .feature {
+            padding: 28px 0;
+        }
+
+        .feature-panel {
+            background: #fff;
+            border-radius: 18px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 28px;
+        }
+
+        .feature-copy {
+            flex: 1;
+        }
+
+        .feature-copy h3 {
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .feature-art {
+            width: 300px;
+            height: 220px;
+            position: relative;
+        }
+
+        .feature-arc {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 220px;
+            height: 220px;
+        }
+
+        .feature-person {
+            position: absolute;
+            right: 34px;
+            bottom: -10px;
+            width: 120px;
+            height: 180px;
+            background: #efe7e0;
+            border-radius: 8px;
+        }
+
+        /* ----- PRICING CARDS ----- */
+        .pricing {
+            padding: 28px 0 64px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 18px;
+        }
+
+        .plan {
+            background: #0b5f8d;
+            color: #fff;
+            padding: 28px;
+            border-radius: 6px;
+            min-height: 620px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 18px;
+        }
+
+        .plan .bigprice {
+            font-weight: 800;
+            font-size: 22px;
+        }
+
+        .plan-list {
+            list-style: none;
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .plan-list li {
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            padding-top: 14px;
+        }
+
+        /* featured plan */
+        .plan.featured {
+            background: #05608f;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        /* footer */
+        .site-footer {
+            padding: 24px 0;
+            text-align: center;
+            color: #64747a;
+        }
+
+        /* -------------------- Responsive -------------------- */
+        @media (max-width: 1100px) {
+            .header-grid {
+                grid-template-columns: 110px 1fr 140px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-art {
+                order: 2;
+                height: 260px;
+            }
+
+            .carousel-wrap {
+                gap: 6px;
+            }
+
+            .page {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .track {
+                width: 300%;
+            }
+
+            /* pages remain */
+        }
+
+        @media (max-width: 760px) {
+            .header-grid {
+                grid-template-columns: 1fr auto;
+                gap: 10px;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .carousel {
+                padding: 8px;
+            }
+
+            .scroller .course {
+                min-width: 240px;
+                width: 260px;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-panel {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .feature-art {
+                margin-top: 12px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .search-large input {
+                width: 92%;
+            }
+
+            .course {
+                width: 86%;
+            }
+
+            .hero-copy h1 {
+                font-size: 28px;
+            }
+
+            .card-body h3 {
+                font-size: 16px;
+            }
+        }
+
+        :root {
+            --hero-green: #26c36a;
+            /* lighter green used for testimonial background */
+            --accent-green: #1f7a46;
+            /* darker green for avatars/footer */
+            --footer-green: #16683f;
+            /* deep footer green */
+            --link-blue: #1e73be;
+            --text-dark: #1b1b1b;
+            --container-max: 1180px;
+        }
+        
+        /* Container to center content */
+        .container1 {
+            width: 92%;
+            margin-left: 40px;
+
+        }
+
+        /* Testimonials section */
+        .testimonials {
+            background: var(--hero-green);
+            padding: 44px 0 54px;
+            margin-left: 10px;
+            
+
+        }
+
+        .section-title {
+            font-family: "Montserrat", "Poppins", sans-serif;
+            font-weight: 700;
+            font-size: 32px;
+            margin: 6px 0 28px;
+            color: #04121a;
+        }
+
+        /* Cards grid */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 26px;
+            align-items: stretch;
+        }
+
+        /* Card */
+        .card1 {
+            background: #fff;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            padding: 28px 22px 36px;
+            position: relative;
+            min-height: 120px;
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.02) inset;
+            overflow: visible;
+        }
+
+        /* Avatar circle */
+        .avatar {
+            width: 64px;
+            height: 64px;
+            background: var(--accent-green);
+            color: #fff;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            position: absolute;
+            top: 22px;
+            left: 22px;
+            font-size: 20px;
+        }
+
+        /* Name aligned to the right of the avatar */
+        .name {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 6px 0 12px 0;
+            padding-left: 96px;
+            /* create space for avatar */
+        }
+
+        /* Quote text */
+        .quote {
+            font-size: 16px;
+            color: #333;
+            font-weight: 300;
+            line-height: 1.8;
+            margin: 6px 8px 56px 0;
+            padding-left: 4px;
+        }
+
+        /* Bottom link */
+        .card-link {
+            position: absolute;
+            bottom: 16px;
+            left: 22px;
+            color: var(--link-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Make cards and layout responsive */
+        @media (max-width: 1100px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .section-title {
+                font-size: 28px
+            }
+        }
+
+        @media (max-width: 640px) {
+            .cards {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .section-title {
+                font-size: 22px;
+                padding-right: 10px
+            }
+
+            .card {
+                min-height: 240px;
+                padding-bottom: 48px;
+            }
+        }
+
+        /* Footer styles */
+        .site-footer {
+            background: linear-gradient(180deg, var(--footer-green), var(--footer-green));
+            color: #fff;
+            padding: 48px 0 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 32px;
+            align-items: start;
+        }
+
+        .footer-col h4 {
+            font-family: "Montserrat", "Poppins", sans-serif;
+            font-weight: 700;
+            margin: 0 0 18px;
+            font-size: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-col li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            color: #f6f6f6;
+            text-decoration: none;
+            font-weight: 600;
+            opacity: 0.95;
+            transition: opacity .15s ease;
+        }
+
+        .footer-col a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        /* Responsive footer */
+        @media (max-width: 1100px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .site-footer {
+                padding-bottom: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <svg class="brand-mark" viewBox="0 0 100 24" aria-hidden="true">
+                    <g fill="#1AA154">
+                        <circle cx="10" cy="12" r="8"></circle>
+                        <text x="28" y="17" font-family="Poppins, system-ui, sans-serif" font-weight="700"
+                            font-size="12" fill="#1AA154">webwave</text>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="search-wrap">
+                <input class="search" type="search" placeholder="Search courses" aria-label="Search courses">
+            </div>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="course.html">Courses</a>
+                <a class="nav-link" href="live.html">Live Learning</a>
+                <a class="nav-link" href="plan.html">Plans & Pricing</a>
+                <a class="nav-link" href="about.html">About</a>
+                <a class="nav-link" href="contact.html">Contact</a>
+            </nav>
+
+            <div class="auth">
+                <button id="open-login" class="btn btn-outline">Log In</button>
+                <button id="open-signup" class="btn btn-primary">Sign Up</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="hero">
+        <div class="hero-inner">
+            <section class="hero-left">
+                <h1>
+                    Achieve your career goals
+                    <br>with Webwave
+                </h1>
+
+                <p class="subtitle">
+                    Subscribe to build job-ready skills from world-class institutions.
+                    <br>₹4,975/month, cancel anytime
+                </p>
+
+                <button class="btn btn-cta">Start 7 day free trial</button>
+            </section>
+
+            <aside class="hero-right" aria-hidden="true">
+                <!-- Decorative green arc and person illustration in SVG -->
+                <svg class="hero-ill" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet" role="img">
+                    <!-- blue background shape (visible through CSS as well) -->
+                    <rect width="100%" height="100%" fill="none"></rect>
+
+                    <!-- big green arc -->
+                    <path d="M700 300
+                   A220 220 0 1 0 260 300" fill="none" stroke="#1a7b49" stroke-width="120" stroke-linecap="round" />
+
+                    <!-- simple person illustration -->
+                    <g transform="translate(460,140) scale(0.95)">
+                        <!-- torso -->
+                        <rect x="-60" y="160" width="120" height="180" rx="14" fill="#ffffff" />
+                        <!-- neck -->
+                        <rect x="-20" y="120" width="40" height="40" rx="8" fill="#f6e9df" />
+                        <!-- head (blurred face effect) -->
+                        <g>
+                            <circle cx="0" cy="80" r="60" fill="#f6e9df" />
+                            <!-- blurred rectangle over face to mimic blurred face in screenshots -->
+                            <rect x="-36" y="52" width="72" height="72" rx="6" fill="#cfc0b8" opacity="0.85"
+                                style="filter: blur(6px)" />
+                        </g>
+                        <!-- shirt collar -->
+                        <path d="M-60 160 L0 120 L60 160 Z" fill="#ffffff" />
+                    </g>
+                </svg>
+                <img src="IMG_20250630_210212_057-removebg-preview.png" alt="white shirt">
+            </aside>
+        </div>
+    </main>
+    <!-- overlay -->
+    <div id="overlay" class="overlay hidden" aria-hidden="true"></div>
+
+    <!-- LOGIN MODAL -->
+    <div id="modal-login" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="login-title">
+        <div class="modal-panel">
+            <button class="modal-close" aria-label="Close login modal">✕</button>
+
+            <div class="modal-inner">
+                <div class="modal-left-graphic" aria-hidden="true"></div>
+
+                <div class="modal-right">
+                    <h2 id="login-title">Log in to continue your learning journey</h2>
+
+                    <label class="input-label">
+                        <input id="login-email" type="email" placeholder="Enter email" />
+                    </label>
+
+                    <button class="btn btn-full">✉️ Continue With Mail</button>
+
+                    <div class="divider">Other Log in Options</div>
+                    <div class="socials">
+                        <button class="social">G</button>
+                        <button class="social">f</button>
+                        <button class="social"></button>
+                    </div>
+
+                    <p class="switch">
+                        Don't have an account?
+                        <a href="#" id="to-signup">Sign Up</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGNUP MODAL -->
+    <div id="modal-signup" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="signup-title">
+        <div class="modal-panel">
+            <button class="modal-close" aria-label="Close signup modal">✕</button>
+
+            <div class="modal-inner">
+                <div class="modal-left-graphic" aria-hidden="true"></div>
+
+                <div class="modal-right">
+                    <h2 id="signup-title">Sign in to continue your learning journey</h2>
+
+                    <label class="input-label">
+                        <span class="label-text">First Name*</span>
+                        <input id="first-name" type="text" placeholder="Enter First Name" />
+                    </label>
+
+                    <label class="input-label">
+                        <span class="label-text">Last Name*</span>
+                        <input id="last-name" type="text" placeholder="Enter Last Name" />
+                    </label>
+
+                    <label class="input-label">
+                        <span class="label-text">Email*</span>
+                        <input id="signup-email" type="email" placeholder="Enter email id" />
+                    </label>
+
+                    <div class="actions">
+                        <button class="btn btn-primary">Sign In</button>
+                    </div>
+
+                    <p class="switch">
+                        Already have an account?
+                        <a href="#" id="to-login">Log In</a>
+                    </p>
+
+                    <div class="divider">Other Sign in Options</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // script.js - open/close/switch modals
+
+        const overlay = document.getElementById('overlay');
+
+        const modalLogin = document.getElementById('modal-login');
+        const modalSignup = document.getElementById('modal-signup');
+
+        const openLoginBtn = document.getElementById('open-login');
+        const openSignupBtn = document.getElementById('open-signup');
+
+        const toSignupLink = document.getElementById('to-signup');
+        const toLoginLink = document.getElementById('to-login');
+
+        // Helpers
+        function showOverlay() {
+            overlay.classList.remove('hidden');
+            overlay.classList.add('visible');
+            overlay.setAttribute('aria-hidden', 'false');
+        }
+        function hideOverlay() {
+            overlay.classList.add('hidden');
+            overlay.classList.remove('visible');
+            overlay.setAttribute('aria-hidden', 'true');
+        }
+
+        function openModal(modal) {
+            closeModal(modalLogin);
+            closeModal(modalSignup);
+
+            modal.classList.remove('hidden');
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            showOverlay();
+
+            // focus first input if present
+            const input = modal.querySelector('input');
+            if (input) input.focus();
+
+            // prevent page scroll
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modal) {
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+
+            // restore scroll if both modals closed
+            const bothClosed = modalLogin.classList.contains('hidden') && modalSignup.classList.contains('hidden');
+            if (bothClosed) {
+                document.body.style.overflow = '';
+                hideOverlay();
+            }
+        }
+
+        // open events
+        openLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            openModal(modalLogin);
+        });
+        openSignupBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            openModal(modalSignup);
+        });
+
+        // internal switching links
+        if (toSignupLink) {
+            toSignupLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal(modalSignup);
+            });
+        }
+        if (toLoginLink) {
+            toLoginLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal(modalLogin);
+            });
+        }
+
+        // close buttons
+        document.querySelectorAll('.modal-close').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const panel = e.target.closest('.modal');
+                if (panel) closeModal(panel);
+            });
+        });
+
+        // click overlay to close
+        overlay.addEventListener('click', () => {
+            closeModal(modalLogin);
+            closeModal(modalSignup);
+        });
+
+        // ESC key to close
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal(modalLogin);
+                closeModal(modalSignup);
+            }
+        });
+    </script>
+
+    <main class="container">
+
+        <!-- CAROUSEL (radio controlled) -->
+        <section class="carousel-section">
+            <header class="section-head">
+                <h2>Ready to reimagine your career?</h2>
+                <p class="sub">Get the skills and real-world experience employers want with Career Accelerators</p>
+            </header>
+
+            <!-- radios control which page is visible -->
+            <input type="radio" name="slides" id="slide1" class="hide-radio" checked>
+            <input type="radio" name="slides" id="slide2" class="hide-radio">
+            <input type="radio" name="slides" id="slide3" class="hide-radio">
+
+            <div class="carousel-wrap">
+
+                <div class="arrow arrow-left">
+                    <label for="slide1" class="arrow-for-s1">‹</label>
+                    <label for="slide2" class="arrow-for-s2">‹</label>
+                    <label for="slide3" class="arrow-for-s3">‹</label>
+                </div>
+
+                <div class="carousel">
+                    <div class="track">
+                        <!-- PAGE 1 -->
+                        <div class="page">
+                            <article class="card">
+                                <div class="media person-a"></div>
+                                <div class="card-body">
+                                    <h3>Product Manager</h3>
+                                    <div class="meta">
+                                        <span class="pill">★ 4.7</span>
+                                        <span class="pill">468k rating</span>
+                                        <span class="pill">30.5 hrs</span>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="card">
+
+                                <div class="media person-b"></div>
+                                <div class="card-body">
+                                    <h3>Data Scientist</h3>
+                                    <div class="meta">
+                                        <span class="pill">★ 4.7</span>
+                                        <span class="pill">468k rating</span>
+                                        <span class="pill">30.5 hrs</span>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="card">
+                                <div class="media person-c"></div>
+                                <div class="card-body">
+                                    <h3>Chat GPT</h3>
+                                    <div class="meta">
+                                        <span class="pill">★ 4.7</span>
+                                        <span class="pill">468k rating</span>
+                                        <span class="pill">30.5 hrs</span>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- PAGE 2 -->
+                        <div class="page">
+                            <article class="card">
+                                <div class="media person-d"></div>
+                                <div class="card-body">
+                                    <h3>Full Stack Developer</h3>
+                                    <div class="meta">
+                                        <span class="pill">★ 4.7</span>
+                                        <span class="pill">468k rating</span>
+                                        <span class="pill">30.5 hrs</span>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="card">
+                                <div class="media person-e"></div>
+                                <div class="card-body">
+                                    <h3>UX Designer</h3>
+                                    <div class="meta">
+                                        <span class="pill">★ 4.8</span>
+                                        <span class="pill">220k rating</span>
+                                        <span class="pill">28.0 hrs</span>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="card">
+                                <div class="media person-f"></div>
+                                <div class="card-body">
+                                    <h3>Data Engineer</h3>
+                                    <div class="meta">
+                                        <span class="pill">★ 4.6</span>
+                                        <span class="pill">150k rating</span>
+                                        <span class="pill">32.5 hrs</span>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- PAGE 3 -->
+                        <div class="page">
+                            <article class="card">
+                                <div class="media person-g"></div>
+                                <div class="card-body">
+                                    <h3>AI Researcher</h3>
+                                    <div class="meta">
+                                        <span class="pill">★ 4.9</span>
+                                        <span class="pill">390k rating</span>
+                                        <span class="pill">42.0 hrs</span>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="card">
+                                <div class="media person-h"></div>
+                                <div class="card-body">
+                                    <h3>Cloud Architect</h3>
+                                    <div class="meta">
+                                        <span class="pill">★ 4.7</span>
+                                        <span class="pill">310k rating</span>
+                                        <span class="pill">26.5 hrs</span>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="card">
+                                <div class="media person-i"></div>
+                                <div class="card-body">
+                                    <h3>DevOps Engineer</h3>
+                                    <div class="meta">
+                                        <span class="pill">★ 4.7</span>
+                                        <span class="pill">200k rating</span>
+                                        <span class="pill">34.0 hrs</span>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow arrow-right">
+                    <label for="slide2" class="arrow-for-s1">›</label>
+                    <label for="slide3" class="arrow-for-s2">›</label>
+                    <label for="slide1" class="arrow-for-s3">›</label>
+                </div>
+
+            </div>
+
+            <!-- dots -->
+            <div class="dots">
+                <label for="slide1" class="dot"></label>
+                <label for="slide2" class="dot"></label>
+                <label for="slide3" class="dot"></label>
+            </div>
+        </section>
+
+        <section class="viewing-section">
+            <div class="carousel1">
+                <!-- Card 1 -->
+                <article class="card">
+                    <div class="thumb">
+                        <img src="photo-1649180556628-9ba704115795.jpg" alt="Course thumbnail">
+                    </div>
+
+                    <div class="card-body">
+                        <h3 class="title">100 days of code: The complete python bro bootcamp</h3>
+                        <p class="author">Instructor • Example Academy</p>
+
+                        <div class="rating-row">
+                            <div class="rating-score"><strong>4.7</strong></div>
+                            <div class="stars" aria-hidden="true">
+                                <!-- five stars -->
+                                <svg viewBox="0 0 20 20" class="star">
+                                    <path
+                                        d="M10 1.6l2.4 4.9 5.4.8-3.9 3.7.9 5.4L10 14.9l-4.8 2.6.9-5.4L2.2 7.3l5.4-.8L10 1.6z" />
+                                </svg>
+                                <svg viewBox="0 0 20 20" class="star">
+                                    <path
+                                        d="M10 1.6l2.4 4.9 5.4.8-3.9 3.7.9 5.4L10 14.9l-4.8 2.6.9-5.4L2.2 7.3l5.4-.8L10 1.6z" />
+                                </svg>
+                                <svg viewBox="0 0 20 20" class="star">
+                                    <path
+                                        d="M10 1.6l2.4 4.9 5.4.8-3.9 3.7.9 5.4L10 14.9l-4.8 2.6.9-5.4L2.2 7.3l5.4-.8L10 1.6z" />
+                                </svg>
+                                <svg viewBox="0 0 20 20" class="star">
+                                    <path
+                                        d="M10 1.6l2.4 4.9 5.4.8-3.9 3.7.9 5.4L10 14.9l-4.8 2.6.9-5.4L2.2 7.3l5.4-.8L10 1.6z" />
+                                </svg>
+                                <svg viewBox="0 0 20 20" class="star">
+                                    <path
+                                        d="M10 1.6l2.4 4.9 5.4.8-3.9 3.7.9 5.4L10 14.9l-4.8 2.6.9-5.4L2.2 7.3l5.4-.8L10 1.6z" />
+                                </svg>
+                            </div>
+                            <div class="reviews">(378,181)</div>
+                        </div>
+
+                        <div class="price-row">
+                            <div class="price-discount">₹539</div>
+                            <div class="price-original">₹3,219</div>
+                        </div>
+
+                        <div class="cta-row">
+                            <button class="pill1">Best seller</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="card">
+                    <div class="thumb">
+                        <img src="full-stack1200.png" alt="Course thumbnail">
+                    </div>
+
+                    <div class="card-body">
+                        <h3 class="title">Complete Full stack web development bootcamp</h3>
+                        <p class="author">Instructor • Example Academy</p>
+
+                        <div class="rating-row">
+                            <div class="rating-score"><strong>4.7</strong></div>
+                            <div class="stars" aria-hidden="true">
+                                <svg viewBox="0 0 20 20" class="star">
+                                    <path
+                                        d="M10 1.6l2.4 4.9 5.4.8-3.9 3.7.9 5.4L10 14.9l-4.8 2.6.9-5.4L2.2 7.3l5.4-.8L10 1.6z" />
+                                </svg>
+                                <svg viewBox="0 0 20 20" class="star">
+                                    <path
+                                        d="M10 1.6l2.4 4.9 5.4.8-3.9 3.7.9 5.4L10 14.9l-4.8 2.6.9-5.4L2.2 7.3l5.4-.8L10 1.6z" />
+                                </svg>
+                                <svg viewBox="0 0 20 20" class="star">
+                                    <path
+                                        d="M10 1.6l2.4 4.9 5.4.8-3.9 3.7.9 5.4L10 14.9l-4.8 2.6.9-5.4L2.2 7.3l5.4-.8L10 1.6z" />
+                                </svg>
+                                <svg viewBox="0 0 20 20" class="star">
+                                    <path
+                                        d="M10 1.6l2.4 4.9 5.4.8-3.9 3.7.9 5.4L10 14.9l-4.8 2.6.9-5.4L2.2 7.3l5.4-.8L10 1.6z" />
+                                </svg>
+                                <svg viewBox="0 0 20 20" class="star">
+                                    <path
+                                        d="M10 1.6l2.4 4.9 5.4.8-3.9 3.7.9 5.4L10 14.9l-4.8 2.6.9-5.4L2.2 7.3l5.4-.8L10 1.6z" />
+                                </svg>
+                            </div>
+                            <div class="reviews">(378,181)</div>
+                        </div>
+
+                        <div class="price-row">
+                            <div class="price-discount">₹519</div>
+                            <div class="price-original">₹3,109</div>
+                        </div>
+
+                        <div class="cta-row">
+                            <button class="pill1">Best seller</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="card">
+                    <div class="thumb">
+                        <img src="istockphoto-1867035079-612x612.jpg" alt="Course thumbnail">
+                    </div>
+
+                    <div class="card-body">
+                        <h3 class="title">60 Days data analytics- Full courses bootcamp</h3>
+                        <p class="author">Instructor • Example Academy</p>
+
+                        <div class="rating-row">
+                            <div class="rating-score"><strong>4.7</strong></div>
+                            <div class="stars" aria-hidden="true">
+                                <svg viewBox="0 0 20 20" class="star">
+                                    <path
+                                        d="M10 1.6l2.4 4.9 5.4.8-3.9 3.7.9 5.4L10 14.9l-4.8 2.6.9-5.4L2.2 7.3l5.4-.8L10 1.6z" />
+                                </svg>
+                                <svg viewBox="0 0 20 20" class="star">
+                                    <path
+                                        d="M10 1.6l2.4 4.9 5.4.8-3.9 3.7.9 5.4L10 14.9l-4.8 2.6.9-5.4L2.2 7.3l5.4-.8L10 1.6z" />
+                                </svg>
+                                <svg viewBox="0 0 20 20" class="star">
+                                    <path
+                                        d="M10 1.6l2.4 4.9 5.4.8-3.9 3.7.9 5.4L10 14.9l-4.8 2.6.9-5.4L2.2 7.3l5.4-.8L10 1.6z" />
+                                </svg>
+                                <svg viewBox="0 0 20 20" class="star">
+                                    <path
+                                        d="M10 1.6l2.4 4.9 5.4.8-3.9 3.7.9 5.4L10 14.9l-4.8 2.6.9-5.4L2.2 7.3l5.4-.8L10 1.6z" />
+                                </svg>
+                                <svg viewBox="0 0 20 20" class="star">
+                                    <path
+                                        d="M10 1.6l2.4 4.9 5.4.8-3.9 3.7.9 5.4L10 14.9l-4.8 2.6.9-5.4L2.2 7.3l5.4-.8L10 1.6z" />
+                                </svg>
+                            </div>
+                            <div class="reviews">(378,181)</div>
+                        </div>
+
+                        <div class="price-row">
+                            <div class="price-discount">₹450</div>
+                            <div class="price-original">₹2,120</div>
+                        </div>
+
+                        <div class="cta-row">
+                            <button class="pill1">Best seller</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4 (example) -->
+                <article class="card">
+                    <div class="thumb">
+                        <img src="360_F_447703909_VspRsCZeqQpotakIjWwqLlv5s8dTG6V8.jpg" alt="Course thumbnail">
+                    </div>
+
+                    <div class="card-body">
+                        <h3 class="title">Business skills for developers — practical</h3>
+                        <p class="author">Instructor • Example Academy</p>
+
+                        <div class="rating-row">
+                            <div class="rating-score"><strong>4.7</strong></div>
+                            <div class="stars" aria-hidden="true">
+                                <svg viewBox="0 0 20 20" class="star">
+                                    <path
+                                        d="M10 1.6l2.4 4.9 5.4.8-3.9 3.7.9 5.4L10 14.9l-4.8 2.6.9-5.4L2.2 7.3l5.4-.8L10 1.6z" />
+                                </svg>
+                                <svg viewBox="0 0 20 20" class="star">
+                                    <path
+                                        d="M10 1.6l2.4 4.9 5.4.8-3.9 3.7.9 5.4L10 14.9l-4.8 2.6.9-5.4L2.2 7.3l5.4-.8L10 1.6z" />
+                                </svg>
+                                <svg viewBox="0 0 20 20" class="star">
+                                    <path
+                                        d="M10 1.6l2.4 4.9 5.4.8-3.9 3.7.9 5.4L10 14.9l-4.8 2.6.9-5.4L2.2 7.3l5.4-.8L10 1.6z" />
+                                </svg>
+                                <svg viewBox="0 0 20 20" class="star">
+                                    <path
+                                        d="M10 1.6l2.4 4.9 5.4.8-3.9 3.7.9 5.4L10 14.9l-4.8 2.6.9-5.4L2.2 7.3l5.4-.8L10 1.6z" />
+                                </svg>
+                                <svg viewBox="0 0 20 20" class="star">
+                                    <path
+                                        d="M10 1.6l2.4 4.9 5.4.8-3.9 3.7.9 5.4L10 14.9l-4.8 2.6.9-5.4L2.2 7.3l5.4-.8L10 1.6z" />
+                                </svg>
+                            </div>
+                            <div class="reviews">(378,181)</div>
+                        </div>
+
+                        <div class="price-row">
+                            <div class="price-discount">₹2,000</div>
+                            <div class="price-original">₹4,500</div>
+                        </div>
+
+                        <div class="cta-row">
+                            <button class="pill1">Best seller</button>
+                        </div>
+                    </div>
+                </article>
+
+            </div> <!-- /.carousel -->
+        </section>
+
+        <!-- SEARCH + TAGS -->
+        <section class="search-area">
+            <h3 class="section-title">Search 10,000+ learning programs</h3>
+            <div class="search-large">
+                <input type="search" placeholder="e.g. machine learning">
+            </div>
+            <div class="tags">
+                <span>Popular</span>
+                <button class="tag">Artificial Intelligence</button>
+                <button class="tag">Business</button>
+                <button class="tag">Data science</button>
+                <button class="tag">Health</button>
+            </div>
+        </section>
+
+        <!-- FEATURE PANEL with big rounded border and green arc -->
+        <section class="feature">
+            <div class="feature-panel">
+                <div class="feature-copy">
+                    <h3>77% of learners report career benefits, like landing a new job, earning a promotion, gaining
+                        applicable skills, and more.</h3>
+                </div>
+
+                <img src="IMG_20250703_133125_375-removebg-preview.png" alt="lady">
+            </div>
+        </section>
+
+        <!-- PRICING CARDS -->
+        <section class="pricing">
+            <div class="pricing-grid">
+                <div class="plan">
+                    <h4>Single learning program</h4>
+                    <p class="bigprice">₹4,299 - ₹6,399 / month</p>
+                    <ul class="plan-list">
+                        <li>✔ Access all courses within the learning program</li>
+                        <li>✔ Earn a certificate upon completion after your trial ends</li>
+                        <hr>
+                    </ul>
+                </div>
+
+                <div class="plan featured">
+                    <h4>Coursera Plus Monthly</h4>
+                    <p class="bigprice">₹6,259 / month</p>
+                    <button class="btn btn-cta">Start 7 day - Free trial</button>
+                    <ul class="plan-list">
+                        <li>✔ Access 10,000+ courses and Specializations</li>
+                        <li>✔ Learn job-relevant skills with projects and labs</li>
+                        <li>✔ Choose from Professional Certificate programs</li>
+                        <hr>
+                    </ul>
+                </div>
+
+                <div class="plan">
+                    <h4>Coursera Plus Annual</h4>
+                    <p class="bigprice">₹36,599 / year</p>
+                    <button class="btn btn-cta">Try Annual</button>
+                    <ul class="plan-list">
+                        <li>✔ Save when you pay up front for the year</li>
+                        <li>✔ Enjoy maximum flexibility to learn at your own pace</li>
+                        <hr>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials section -->
+        <section class="testimonials">
+            <div class="container1">
+                <h2 class="section-title">See what others are achieving through learning</h2>
+
+                <div class="cards">
+                    <article class="card1">
+                        <div class="avatar">DS</div>
+                        <h3 class="name">Diksha</h3>
+                        <p class="quote">
+                            Because of this course I was able to clear my two interviews...
+                            Thanks for making such wonderful content.
+                        </p>
+                        <a class="card-link" href="#">View this java course ›</a>
+                    </article>
+
+                    <article class="card1">
+                        <div class="avatar">S</div>
+                        <h3 class="name">Sneka</h3>
+                        <p class="quote">
+                            I would highly recommend this Web Development Bootcamp to anyone
+                            interested in pursuing a career in web development or looking to
+                            enhance their skills in this field.
+                        </p>
+                        <a class="card-link" href="#">View this web development ›</a>
+                    </article>
+
+                    <article class="card1">
+                        <div class="avatar">AK</div>
+                        <h3 class="name">Arunkumar</h3>
+                        <p class="quote">
+                            Today, I am a software developer, and I credit a significant part
+                            of my success to the solid foundation laid by this course.
+                        </p>
+                        <a class="card-link" href="#">View this Java course ›</a>
+                    </article>
+
+                    <article class="card1">
+                        <div class="avatar">S</div>
+                        <h3 class="name">Suriya</h3>
+                        <p class="quote">
+                            This has helped me so much in my career...I joined as a frontend
+                            engineer and eventually transitioned to full stack engineer with the
+                            help of this course.
+                        </p>
+                        <a class="card-link" href="#">View this full stack devel... ›</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <br><br>
+          </main>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <div class="container footer-grid">
+                <div class="footer-col">
+                    <h4>About</h4>
+                    <ul>
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact us</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Investors</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>In- Demand careers</h4>
+                    <ul>
+                        <li><a href="#">Data Scientist</a></li>
+                        <li><a href="#">Full Stack Web Developer</a></li>
+                        <li><a href="#">Cloud Engineer</a></li>
+                        <li><a href="#">Project Manager</a></li>
+                        <li><a href="#">Game Developer</a></li>
+                        <li><a href="#">See all Career Accelerators</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Subjects</h4>
+                    <ul>
+                        <li><a href="#">AI</a></li>
+                        <li><a href="#">Cloud computing</a></li>
+                        <li><a href="#">Code foundations</a></li>
+                        <li><a href="#">Computer science</a></li>
+                        <li><a href="#">Cybersecurity</a></li>
+                        <li><a href="#">Data analytics</a></li>
+                        <li><a href="#">Data science</a></li>
+                        <li><a href="#">Data visualization</a></li>
+                        <li><a href="#">Developer tools</a></li>
+                        <li><a href="#">DevOps</a></li>
+                        <li><a href="#">Game development</a></li>
+                        <li><a href="#">Web development</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Discover Webwave</h4>
+                    <ul>
+                        <li><a href="#">Get the app</a></li>
+                        <li><a href="#">Teach on webwave</a></li>
+                        <li><a href="#">Plans and Pricing</a></li>
+                        <li><a href="#">Affiliate</a></li>
+                        <li><a href="#">Help and Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Legal & Accessibility</h4>
+                    <ul>
+                        <li><a href="#">Accessibility statement</a></li>
+                        <li><a href="#">Privacy policy</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                        <li><a href="#">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+
+  
+</body>
+
+</html>

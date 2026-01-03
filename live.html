@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Course Learning</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            color: #073947;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Header */
+        .site-header {
+            background: #fff;
+            border-bottom: 1px solid #d9e3e7;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 130px 1fr 420px 200px;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+        }
+
+        /* Brand */
+        .brand-mark {
+            width: 110px;
+            height: 28px;
+        }
+
+        /* Search */
+        .search-wrap {
+            display: flex;
+            align-items: center;
+        }
+
+        .search {
+            width: 100%;
+            max-width: 560px;
+            padding: 12px 18px;
+            border-radius: 26px;
+            border: 2px solid #d9d9d9;
+            outline: none;
+            font-size: 15px;
+            background: #fff;
+            box-shadow: none;
+        }
+
+        .search::placeholder {
+            color: #9aa6ad;
+        }
+
+        /* Navigation */
+        .main-nav {
+            display: flex;
+            gap: 16px;
+            justify-self: start;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: #0b4f78;
+            padding: 6px 6px;
+        }
+
+        /* Auth buttons */
+        .auth {
+            display: flex;
+            gap: 10px;
+            justify-self: end;
+            align-items: center;
+            margin-right: -70px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 10px 14px;
+            border-radius: 12px;
+        }
+
+        .btn-outline {
+            background: #0b6b4a;
+            border: 2px solid #0b6b4a;
+            color: white;
+        }
+
+        .btn-primary {
+            background: #0b6b4a;
+            color: white;
+        }
+
+        :root {
+            --container-max: 1200px;
+
+            --green-deep: #197b43;
+            /* rounded green bar */
+            --green-medium: #25c46a;
+            /* banner green */
+            --blue-deep: #0e6aa6;
+            /* professional section background */
+            --muted: #9aa0a4;
+            --text: #0b1a21;
+            --card-border: rgba(0, 0, 0, 0.45);
+            --soft-border: rgba(0, 0, 0, 0.12);
+            --pill-radius: 28px;
+            --card-radius: 18px;
+            --shadow: 0 8px 20px rgba(12, 18, 20, 0.06);
+            --gap: 28px;
+            --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            --font-strong: "Montserrat", "Poppins", sans-serif;
+        }
+
+        /* Basic reset */
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            color: var(--text);
+            background: #fff;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.5;
+        }
+
+        /* container to center */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 34px 40px;
+        }
+
+        /* Section title */
+        .section-title {
+            font-family: var(--font-strong);
+            font-weight: 700;
+            font-size: 26px;
+            margin: 0 0 18px 0;
+        }
+
+        .section-title .muted {
+            display: block;
+            font-weight: 400;
+            color: var(--muted);
+            font-size: 16px;
+            margin-top: 6px;
+        }
+
+        /* big rounded heading pill */
+        .big-pill {
+            background: var(--green-deep);
+            color: #fff;
+            border-radius: 22px;
+            padding: 16px 22px;
+            margin: 18px 0 28px;
+            text-align: center;
+            font-family: var(--font-strong);
+            font-size: 20px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06) inset;
+        }
+
+        /* Grid of cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--gap);
+            margin-bottom: 48px;
+        }
+
+        /* Class card */
+        .class-card {
+            background: #fff;
+            border-radius: var(--card-radius);
+            border: 1px solid var(--card-border);
+            padding: 8px 18px 18px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 420px;
+            position: relative;
+        }
+
+        /* media area - semicircle + avatar */
+        .media {
+            position: relative;
+            height: 160px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            overflow: visible;
+            margin-top: 6px;
+        }
+
+        /* semicircle background behind avatar */
+        .media::before {
+            content: "";
+            position: absolute;
+            bottom: 28px;
+            width: 220px;
+            height: 110px;
+            border-radius: 110px 110px 0 0;
+            background: #0e6aa6;
+            /* blue semicircle */
+            left: calc(50% - 110px);
+            z-index: 1;
+        }
+
+        /* avatar image placed above semicircle */
+        .avatar {
+            position: relative;
+            z-index: 2;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border: 4px solid #fff;
+            box-shadow: 0 2px 14px rgba(0, 0, 0, 0.06);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Card body */
+        .card-body {
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .card-title {
+            font-family: var(--font-strong);
+            font-weight: 700;
+            font-size: 18px;
+            margin: 6px 0 0;
+        }
+
+        .instructor {
+            display: block;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 15px;
+            margin-top: 6px;
+        }
+
+        /* details list */
+        .details {
+            list-style: none;
+            margin: 6px 0 0;
+            padding: 0;
+            color: var(--text);
+            font-weight: 400;
+        }
+
+        .details li {
+            margin: 8px 0;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        /* CTA alignment */
+        .card-cta {
+            margin-top: auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Book button */
+        .btn {
+            border: none;
+            cursor: pointer;
+            padding: 12px 28px;
+            border-radius: 999px;
+            font-weight: 700;
+            background: var(--green-deep);
+            color: #fff;
+            font-size: 16px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* PRO Certificate section (blue background) */
+        .pro-certs {
+            background: var(--blue-deep);
+            padding: 40px 0;
+            color: #fff;
+        }
+
+        .pro-inner {
+            background: transparent;
+            padding: 18px 40px;
+        }
+
+        .pro-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .pro-header h2 {
+            margin: 0;
+            font-family: var(--font-strong);
+            font-size: 22px;
+            color: #fff;
+        }
+
+        .view-more {
+            color: #fff;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* pro grid with cards that have white inner area */
+        .pro-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--gap);
+            align-items: start;
+        }
+
+        .pro-card {
+            background: #fff;
+            color: var(--text);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 420px;
+            padding: 18px;
+        }
+
+        /* image has rounded corners on top */
+        .pro-image img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .pro-body {
+            padding: 12px 6px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .pro-body h3 {
+            margin: 0;
+            font-weight: 700;
+            font-family: var(--font-strong);
+        }
+
+        .pro-body p {
+            margin: 0;
+            color: #333;
+            font-weight: 400;
+        }
+
+        .pro-start {
+            margin-top: 8px;
+        }
+
+        /* pro call to action */
+        .btn.pro-book {
+            margin-top: auto;
+            align-self: center;
+            padding: 12px 26px;
+            border-radius: 30px;
+            background: var(--green-deep);
+            color: #fff;
+        }
+
+        /* Big green rounded banner at bottom */
+        .big-banner {
+            background: transparent;
+            margin: 48px 0;
+        }
+
+        .banner-inner {
+            background: var(--green-medium);
+            border-radius: 18px;
+            padding: 28px;
+            text-align: center;
+            margin-left: 300px;
+        }
+
+        .banner-inner h2 {
+            margin: 0 0 18px;
+            font-family: var(--font-strong);
+            font-weight: 700;
+            font-size: 22px;
+            color: #04121a;
+        }
+
+        /* small selection pills inside banner */
+        .choices {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .small-pill {
+            padding: 10px 16px;
+            border-radius: 8px;
+            background: #fff;
+            border: 2px solid rgba(0, 0, 0, 0.12);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .small-pill.active {
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06) inset;
+            border-color: rgba(0, 0, 0, 0.18);
+        }
+
+        /* Responsive behavior */
+        @media (max-width: 1100px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pro-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 720px) {
+            .container {
+                padding: 20px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .media::before {
+                width: 180px;
+                height: 90px;
+                left: calc(50% - 90px);
+                bottom: 24px;
+            }
+
+            .avatar {
+                width: 120px;
+                height: 120px;
+            }
+
+            .pro-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pro-image img {
+                height: 180px;
+            }
+
+            .banner-inner {
+                padding: 20px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+        }
+
+        /* accessibility focus */
+        .btn:focus,
+        .small-pill:focus,
+        .view-more:focus {
+            outline: 4px solid rgba(0, 0, 0, 0.08);
+            outline-offset: 2px;
+            border-radius: 999px;
+        }
+
+        /* Footer styles */
+        .site-footer {
+            background: #0b6b4a;
+            color: #fff;
+            padding: 48px 0 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 32px;
+            align-items: start;
+        }
+
+        .footer-col h4 {
+            font-family: "Montserrat", "Poppins", sans-serif;
+            font-weight: 700;
+            margin: 0 0 18px;
+            font-size: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-col li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            color: #f6f6f6;
+            text-decoration: none;
+            font-weight: 600;
+            opacity: 0.95;
+            transition: opacity .15s ease;
+        }
+
+        .footer-col a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        /* Responsive footer */
+        @media (max-width: 1100px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .site-footer {
+                padding-bottom: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <svg class="brand-mark" viewBox="0 0 100 24" aria-hidden="true">
+                    <g fill="#1AA154">
+                        <circle cx="10" cy="12" r="8"></circle>
+                        <text x="28" y="17" font-family="Poppins, system-ui, sans-serif" font-weight="700"
+                            font-size="12" fill="#1AA154">webwave</text>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="search-wrap">
+                <input class="search" type="search" placeholder="Search courses" aria-label="Search courses">
+            </div>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="course.html">Courses</a>
+                <a class="nav-link" href="live.html">Live Learning</a>
+                <a class="nav-link" href="plan.html">Plans & Pricing</a>
+                <a class="nav-link" href="about.html">About</a>
+                <a class="nav-link" href="contact.html">Contact</a>
+            </nav>
+
+            <div class="auth">
+                <button id="open-login" class="btn btn-outline">Log In</button>
+                <button id="open-signup" class="btn btn-primary">Sign Up</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="page">
+
+        <!-- Section title -->
+        <section class="live-classes container">
+            <h1 class="section-title">Live online classes <span class="muted">Book your seat now</span></h1>
+
+            <!-- Green rounded heading bar -->
+            <div class="big-pill">
+                <span>Trending skills</span>
+            </div>
+
+            <!-- Grid of class cards -->
+            <div class="cards-grid">
+                <!-- Card (repeat as needed) -->
+                <article class="class-card">
+                    <div class="media">
+                        <div class="avatar">
+                            <img src="IMG_20250703_133052_549-removebg-preview.png" alt="Instructor portrait">
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <h3 class="card-title">Python 45 Days programme<br /><span class="instructor">Dr. A.V
+                                prabhu</span></h3>
+
+                        <ul class="details">
+                            <li>45 days live class</li>
+                            <li>Just ₹ 3000 only</li>
+                            <li>Provide material</li>
+                            <li class="seats muted">Limited seats are available</li>
+                        </ul>
+
+                        <div class="card-cta">
+                            <button class="btn book">Book Now</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="class-card">
+                    <div class="media">
+                        <div class="avatar">
+                            <img src="IMG_20250703_133125_375-removebg-preview.png" alt="Instructor portrait">
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <h3 class="card-title">Data analytics<br /><span class="instructor">Dr. S.V Anu</span></h3>
+
+                        <ul class="details">
+                            <li>90 days live class</li>
+                            <li>Just ₹ 6000 only</li>
+                            <li>Provide material</li>
+                            <li class="seats muted">5 seats are available</li>
+                        </ul>
+
+                        <div class="card-cta">
+                            <button class="btn book">Book Now</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="class-card">
+                    <div class="media">
+                        <div class="avatar">
+                            <img src="IMG_20250703_133125_375-removebg-preview.png" alt="Instructor portrait">
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <h3 class="card-title">Data Science<br /><span class="instructor">Dr. S.V Anu</span></h3>
+
+                        <ul class="details">
+                            <li>90 days live class</li>
+                            <li>Just ₹ 6000 only</li>
+                            <li>Provide material</li>
+                            <li class="seats muted">5 seats are available</li>
+                        </ul>
+
+                        <div class="card-cta">
+                            <button class="btn book">Book Now</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="class-card">
+                    <div class="media">
+                        <div class="avatar">
+                            <img src="IMG_20250703_133052_549-removebg-preview.png" alt="Instructor portrait">
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <h3 class="card-title">AI 100 days programme<br /><span class="instructor">Dr. A.V Prabhu</span>
+                        </h3>
+
+                        <ul class="details">
+                            <li>100 days live class</li>
+                            <li>Just ₹ 20000 only</li>
+                            <li>Provide material and video</li>
+                            <li class="seats muted">3 seats are available</li>
+                        </ul>
+
+                        <div class="card-cta">
+                            <button class="btn book">Book Now</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- add more cards as needed (second row examples) -->
+                <article class="class-card">
+                    <div class="media">
+                        <div class="avatar">
+                            <img src="IMG_20250703_133115_002-removebg-preview.png" alt="Instructor portrait">
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <h3 class="card-title">Machine Learning<br /><span class="instructor">Dr. B. Arun</span></h3>
+
+                        <ul class="details">
+                            <li>60 days live class</li>
+                            <li>Just ₹ 5000 only</li>
+                            <li class="muted">Provide material</li>
+                            <li class="seats muted">Limited seats are available</li>
+                        </ul>
+
+                        <div class="card-cta">
+                            <button class="btn book">Book Now</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="class-card">
+                    <div class="media">
+                        <div class="avatar">
+                            <img src="IMG_20250703_132747_432-removebg-preview.png" alt="Instructor portrait">
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <h3 class="card-title">Marketing<br /><span class="instructor">Dr. S. Subbu</span></h3>
+
+                        <ul class="details">
+                            <li>90 days live class</li>
+                            <li>Just ₹ 10000 only</li>
+                            <li>Provide material</li>
+                            <li class="seats muted">10 seats are available</li>
+                        </ul>
+
+                        <div class="card-cta">
+                            <button class="btn book">Book Now</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="class-card">
+                    <div class="media">
+                        <div class="avatar">
+                            <img src="IMG_20250703_132747_432-removebg-preview.png" alt="Instructor portrait">
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <h3 class="card-title">Business Intelligence analyst<br /><span class="instructor">Dr. S.
+                                Subbu</span></h3>
+
+                        <ul class="details">
+                            <li>120 days live class</li>
+                            <li>Just ₹ 15000 only</li>
+                            <li>Provide material and video</li>
+                            <li class="seats muted">6 seats are available</li>
+                        </ul>
+
+                        <div class="card-cta">
+                            <button class="btn book">Book Now</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="class-card">
+                    <div class="media">
+                        <div class="avatar">
+                            <img src="IMG_20250703_132802_742-removebg-preview.png" alt="Instructor portrait">
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <h3 class="card-title">Information Technology<br /><span class="instructor">Dr. A. Aria</span>
+                        </h3>
+
+                        <ul class="details">
+                            <li>100 days live class</li>
+                            <li>Just ₹ 20000 only</li>
+                            <li>Provide material and video</li>
+                            <li class="seats muted">3 seats are available</li>
+                        </ul>
+
+                        <div class="card-cta">
+                            <button class="btn book">Book Now</button>
+                        </div>
+                    </div>
+                </article>
+
+            </div> <!-- /.cards-grid -->
+        </section>
+
+        <!-- Blue Professional Certificate Training band -->
+        <section class="pro-certs">
+            <div class="pro-inner container">
+                <header class="pro-header">
+                    <h2>Professional Certificate Training</h2>
+                    <a class="view-more" href="#">View More</a>
+                </header>
+
+                <div class="pro-grid">
+                    <article class="pro-card">
+                        <div class="pro-image">
+                            <img src="business-stocks-professional-uz4x7mtnrljcqupk.jpg" alt="">
+                        </div>
+                        <div class="pro-body">
+                            <h3>Businesss</h3>
+                            <p>Developing and selling online courses, lesson plans, and other educational materials.</p>
+                            <p class="pro-start"><strong>Starts on 20th July</strong></p>
+                            <button class="btn pro-book">Book Now</button>
+                        </div>
+                    </article>
+
+                    <article class="pro-card">
+                        <div class="pro-image">
+                            <img src="photo-1610563166150-b34df4f3bcd6.jpg" alt="">
+                        </div>
+                        <div class="pro-body">
+                            <h3>Computer Science</h3>
+                            <p>Learning to code using various languages (e.g., Python, JavaScript) is a core component.
+                            </p>
+                            <p class="pro-start"><strong>Starts on 21th July</strong></p>
+                            <button class="btn pro-book">Book Now</button>
+                        </div>
+                    </article>
+
+                    <article class="pro-card">
+                        <div class="pro-image">
+                            <img src="Data-Science-self_paced.png" alt="">
+                        </div>
+                        <div class="pro-body">
+                            <h3>Data Science</h3>
+                            <p>Data science helps create customized learning paths by analyzing student performance.</p>
+                            <p class="pro-start"><strong>Starts on 28th July</strong></p>
+                            <button class="btn pro-book">Book Now</button>
+                        </div>
+                    </article>
+
+                    <article class="pro-card">
+                        <div class="pro-image">
+                            <img src="360_F_314927575_yqFMAuXFTNC6gBflR2njRZ4bQb8dAb7y.jpg" alt="">
+                        </div>
+                        <div class="pro-body">
+                            <h3>Information Technology</h3>
+                            <p>IT education covers hardware, software, programming, databases, and networking.</p>
+                            <p class="pro-start"><strong>Starts on 5th August</strong></p>
+                            <button class="btn pro-book">Book Now</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Big green banner with choices (re-used) -->
+        <section class="big-banner container">
+            <div class="banner-inner">
+                <h2>What brings you to webwave today?</h2>
+
+                <div class="choices">
+                    <button class="small-pill">Start my carrer</button>
+                    <button class="small-pill active">Change my carrer</button>
+                    <button class="small-pill">Grow in my current role</button>
+                    <button class="small-pill">Explore topics outside of work</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact us</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Investors</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>In- Demand careers</h4>
+                <ul>
+                    <li><a href="#">Data Scientist</a></li>
+                    <li><a href="#">Full Stack Web Developer</a></li>
+                    <li><a href="#">Cloud Engineer</a></li>
+                    <li><a href="#">Project Manager</a></li>
+                    <li><a href="#">Game Developer</a></li>
+                    <li><a href="#">See all Career Accelerators</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Subjects</h4>
+                <ul>
+                    <li><a href="#">AI</a></li>
+                    <li><a href="#">Cloud computing</a></li>
+                    <li><a href="#">Code foundations</a></li>
+                    <li><a href="#">Computer science</a></li>
+                    <li><a href="#">Cybersecurity</a></li>
+                    <li><a href="#">Data analytics</a></li>
+                    <li><a href="#">Data science</a></li>
+                    <li><a href="#">Data visualization</a></li>
+                    <li><a href="#">Developer tools</a></li>
+                    <li><a href="#">DevOps</a></li>
+                    <li><a href="#">Game development</a></li>
+                    <li><a href="#">Web development</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Discover Webwave</h4>
+                <ul>
+                    <li><a href="#">Get the app</a></li>
+                    <li><a href="#">Teach on webwave</a></li>
+                    <li><a href="#">Plans and Pricing</a></li>
+                    <li><a href="#">Affiliate</a></li>
+                    <li><a href="#">Help and Support</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Legal & Accessibility</h4>
+                <ul>
+                    <li><a href="#">Accessibility statement</a></li>
+                    <li><a href="#">Privacy policy</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                    <li><a href="#">Terms</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

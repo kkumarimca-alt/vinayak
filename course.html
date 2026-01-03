@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Course Learning Platform</title>
+    <style>
+           * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            color: #073947;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Header */
+        .site-header {
+            background: #fff;
+            border-bottom: 1px solid #d9e3e7;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 130px 1fr 420px 200px;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+        }
+
+        /* Brand */
+        .brand-mark {
+            width: 110px;
+            height: 28px;
+        }
+
+        /* Search */
+        .search-wrap {
+            display: flex;
+            align-items: center;
+        }
+
+        .search {
+            width: 100%;
+            max-width: 560px;
+            padding: 12px 18px;
+            border-radius: 26px;
+            border: 2px solid #d9d9d9;
+            outline: none;
+            font-size: 15px;
+            background: #fff;
+            box-shadow: none;
+        }
+
+        .search::placeholder {
+            color: #9aa6ad;
+        }
+
+        /* Navigation */
+        .main-nav {
+            display: flex;
+            gap: 16px;
+            justify-self: start;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: #0b4f78;
+            padding: 6px 6px;
+        }
+
+        /* Auth buttons */
+        .auth {
+            display: flex;
+            gap: 10px;
+            justify-self: end;
+            align-items: center;
+            margin-right: -40px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 10px 14px;
+            border-radius: 12px;
+        }
+
+        .btn-outline {
+            background: #0b6b4a;
+            border: 2px solid #0b6b4a;
+            color: white;
+        }
+
+        .btn-primary {
+            background: #0b6b4a;
+            color: white;
+        }
+        :root{
+  --bg: #ffffff;
+  --text: #0b1a21;
+  --muted: #6b7075;
+  --accent-blue: #0d6aa8;        /* deep blue for active pill */
+  --pill-border: #dedfe0;
+  --card-border: #d9d9d9;
+  --container-max: 1200px;
+  --radius-pill: 28px;
+  --radius-card: 18px;
+}
+
+/* Base reset */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:var(--text);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* center container */
+.container{
+  width:92%;
+  max-width:var(--container-max);
+  margin:0 auto;
+  padding:40px 0;
+}
+
+/* Header */
+.explore-header .title{
+  font-family: "Montserrat", "Poppins", sans-serif;
+  font-weight:700;
+  font-size:44px;
+  margin:6px 0 6px;
+  color:var(--text);
+}
+
+.explore-header .subtitle{
+  margin:6px 0 26px;
+  color:var(--muted);
+  font-size:16px;
+}
+
+/* Filters wrapper */
+.filters{
+  display:flex;
+  align-items:center;
+  margin-bottom:28px;
+}
+
+.filters-left{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+/* Level dropdown (details/summary) styled as pill button */
+.level-dropdown{
+  position:relative;
+  display:inline-block;
+  font-size:16px;
+}
+
+.level-summary{
+  list-style:none;
+  cursor:pointer;
+  border-radius:var(--radius-pill);
+  padding:12px 20px;
+  background:var(--accent-blue);
+  color:#fff;
+  font-weight:600;
+  border: none;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  min-width:120px;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.06);
+  outline: none;
+}
+
+/* small chevron on the right */
+.level-summary::after{
+  content: "▾";
+  font-size:14px;
+  opacity:0.95;
+}
+
+/* The dropdown panel */
+.level-list{
+  position:absolute;
+  top:calc(100% + 10px);
+  left:0;
+  margin:0;
+  padding:10px 8px;
+  background:#fff;
+  border-radius:12px;
+  border:1px solid var(--card-border);
+  box-shadow: 0 8px 22px rgba(12,18,20,0.08);
+  list-style:none;
+  min-width:210px;
+  z-index:30;
+  display:block;
+}
+
+/* hide by default when details is closed */
+.level-dropdown:not([open]) .level-list{
+  display:none;
+}
+
+/* items */
+.level-item{
+  padding:12px 14px;
+  border-radius:8px;
+  color:var(--text);
+  cursor:pointer;
+  font-weight:500;
+}
+
+.level-item:hover,
+.level-item:focus{
+  background:#f2f7fb;
+  outline:none;
+}
+
+/* vertical divider between level and pills */
+.divider{
+  width:1px;
+  height:36px;
+  background:var(--pill-border);
+  border-radius:2px;
+  margin:0 6px;
+}
+
+/* category pills */
+.category-pills{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.pill{
+  background:transparent;
+  border:1px solid var(--pill-border);
+  padding:10px 18px;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:600;
+  color:var(--text);
+  transition: all .14s ease;
+  font-size:15px;
+}
+
+.pill:hover{ transform: translateY(-2px); }
+
+.pill.active{
+  border-color:transparent;
+  background:var(--accent-blue);
+  color:#fff;
+  box-shadow: 0 6px 18px rgba(13,106,168,0.12);
+}
+
+
+/* RESPONSIVE */
+@media (max-width:1100px){
+  .roles-grid{ grid-template-columns:repeat(2, 1fr); }
+}
+
+@media (max-width:700px){
+  .container{ padding:20px 0; }
+  .explore-header .title{ font-size:32px; }
+  .filters-left{ gap:12px; }
+  .category-pills{ gap:8px; }
+  .levels-summary{ min-width: auto; }
+
+  .roles-grid{ grid-template-columns:1fr; }
+  .avatar{ width:100%; height:160px; border-radius:12px; }
+}
+
+/* small accessibility focus ring for keyboard users */
+.level-summary:focus,
+.pill:focus,
+.level-item:focus{
+  box-shadow: 0 0 0 4px rgba(13,106,168,0.14);
+  border-radius: 999px;
+  outline:none;
+}
+:root{
+  --page-max: 1200px;
+  --bg: #fff;
+  --text: #0b1a21;
+  --muted: #647073;
+  --accent-blue: #1281d6;
+  --accent-green: #16C36A;
+  --deep-green: #0e8641;
+  --card-border: rgba(0,0,0,0.12);
+  --radius-card: 16px;
+  --radius-large: 22px;
+  --shadow: 0 6px 18px rgba(12,18,20,0.06);
+  --gutter: 40px;
+}
+
+/* Base reset */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:var(--text);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.6;
+}
+
+/* page container */
+.container{
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 40px var(--gutter);
+}
+
+/* Roles grid */
+.roles-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+/* Card */
+.role-card{
+  background: #fff;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--card-border);
+  overflow: hidden;
+  display:flex;
+  flex-direction: column;
+  min-height: 560px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+/* active card gets blue outline and subtle glow (matches screenshots) */
+.role-card.active{
+  box-shadow: 0 6px 22px rgba(18,129,214,0.12);
+  border: 2px solid rgba(18,129,214,0.45);
+}
+
+/* media section with decorative SVG behind person */
+.card-media{
+  position: relative;
+  background: #fff;
+  padding: 18px 28px 0 28px;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+}
+
+/* hero-shape sits behind the person image */
+.hero-shape{
+  position:absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 86%;
+  height: 100px;
+  z-index: 0;
+  opacity: 1;
+}
+
+/* person image sits above the shape */
+.person{
+  width: 86%;
+  max-width: 420px;
+  height: 240px;
+  object-fit: cover;
+  z-index: 2;
+  border-radius: 8px;
+  background: #fff;
+  position: relative;
+  box-shadow: 0 2px 18px rgba(0,0,0,0.04);
+}
+
+/* card body */
+.card-body{
+  padding: 20px 28px 28px;
+  display:flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 3;
+}
+
+.role-title{
+  margin: 0;
+  font-family: "Montserrat", "Poppins", sans-serif;
+  font-weight:700;
+  font-size: 20px;
+}
+
+.role-desc{
+  margin: 0;
+  color: #2b2b2b;
+  font-size: 15px;
+  font-weight: 300;
+}
+
+/* if-you-like paragraph */
+.role-like{
+  margin: 0;
+  color: #2b2b2b;
+  font-size: 15px;
+}
+
+/* meta row */
+.meta{
+  margin-top: 6px;
+  display:flex;
+  flex-direction: column;
+  gap:6px;
+  color:var(--text);
+  font-weight:600;
+}
+
+/* credentials */
+.credentials-title{
+  margin: 8px 0 6px;
+  font-size: 16px;
+  font-weight:700;
+}
+
+.creds{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction: column;
+  gap:8px;
+}
+
+.creds a{
+  color: var(--accent-blue);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Show more row */
+.more-row{
+  margin: 26px 0 8px;
+  display:flex;
+  justify-content:flex-start;
+}
+
+.btn{
+  border: none;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-weight:700;
+  cursor: pointer;
+  background: var(--accent-blue);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(18,129,214,0.12);
+}
+
+/* alternate show more style used at bottom */
+.btn.alt{
+  background: transparent;
+  color: var(--accent-blue);
+  border: 2px solid var(--accent-blue);
+  box-shadow: none;
+}
+
+/* Green banner */
+.banner{
+  margin: 56px 0;
+  background: linear-gradient(0deg, #25c46a, #25c46a);
+  border-radius: 18px;
+  padding: 30px 18px;
+}
+
+.banner-inner{
+  max-width: var(--page-max);
+  margin: 0 auto;
+  text-align: center;
+  padding: 12px 28px;
+}
+
+.banner-inner h2{
+  margin: 0 0 18px;
+  font-family: "Montserrat", "Poppins", sans-serif;
+  font-weight:700;
+  font-size: 24px;
+  color: #04121a;
+}
+
+/* banner choices */
+.banner-choices{
+  display:flex;
+  gap: 18px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.choice{
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #fff;
+  border: 2px solid #111;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.choice.active{
+  background: transparent;
+  border-color: rgba(0,0,0,0.18);
+  box-shadow: 0 6px 18px rgba(12,18,20,0.08) inset;
+}
+
+/* Resources section */
+.resources-header{
+  display:flex;
+  align-items:center;
+  gap: 28px;
+  justify-content: space-between;
+  flex-wrap:wrap;
+}
+
+.resources-header h2{
+  margin: 0 0 18px 0;
+  font-family: "Montserrat", "Poppins", sans-serif;
+  font-weight:700;
+  font-size: 26px;
+}
+
+/* resource category pills */
+.resource-pills{ display:flex; gap:12px; flex-wrap:wrap; }
+.resource-pills .pill{
+  padding:10px 16px;
+  border-radius:999px;
+  border:1px solid rgba(0,0,0,0.12);
+  background: transparent;
+  cursor: pointer;
+  font-weight:600;
+}
+.resource-pills .pill.active{
+  background: var(--accent-blue);
+  color:#fff;
+  border-color: transparent;
+}
+
+/* resources cards grid */
+.resources-grid{
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  align-items:start;
+}
+
+.resource-card{
+  background: var(--deep-green);
+  color: #fff;
+  padding: 26px;
+  border-radius: 18px;
+  min-height: 140px;
+  display:flex;
+  flex-direction: column;
+  justify-content: space-between;
+  
+}
+
+.resource-card h3{
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight:700;
+}
+
+.resource-card p{
+  margin: 0 0 18px;
+  opacity: 0.95;
+  line-height: 1.6;
+}
+
+.resource-card time{
+  opacity:0.95;
+  font-weight:600;
+}
+
+/* Responsive breakpoints */
+@media (max-width: 1100px){
+  .roles-grid{ grid-template-columns: repeat(2, 1fr); }
+  .resources-grid{ grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 760px){
+  .container{ padding: 28px 20px; }
+  .roles-grid{ grid-template-columns: 1fr; }
+  .person{ height: 200px; width: 100%; }
+  .resources-grid{ grid-template-columns: 1fr; }
+  .resource-card{ min-height: 180px; }
+  .banner-inner h2{ font-size:18px; }
+  .banner{ padding: 20px 12px; }
+  .more-row{ justify-content: center; }
+}
+
+/* small focus styles for keyboard users */
+.role-card:focus-within,
+.btn:focus,
+.choice:focus,
+.pill:focus{
+  outline: 4px solid rgba(18,129,214,0.12);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+ /* Footer styles */
+        .site-footer {
+            background:#0b6b4a;
+            color: #fff;
+            padding: 48px 0 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 32px;
+            align-items: start;
+        }
+
+        .footer-col h4 {
+            font-family: "Montserrat", "Poppins", sans-serif;
+            font-weight: 700;
+            margin: 0 0 18px;
+            font-size: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-col li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            color: #f6f6f6;
+            text-decoration: none;
+            font-weight: 600;
+            opacity: 0.95;
+            transition: opacity .15s ease;
+        }
+
+        .footer-col a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        /* Responsive footer */
+        @media (max-width: 1100px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .site-footer {
+                padding-bottom: 40px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <svg class="brand-mark" viewBox="0 0 100 24" aria-hidden="true">
+                    <g fill="#1AA154">
+                        <circle cx="10" cy="12" r="8"></circle>
+                        <text x="28" y="17" font-family="Poppins, system-ui, sans-serif" font-weight="700"
+                            font-size="12" fill="#1AA154">webwave</text>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="search-wrap">
+                <input class="search" type="search" placeholder="Search courses" aria-label="Search courses">
+            </div>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="course.html">Courses</a>
+                <a class="nav-link" href="live.html">Live Learning</a>
+                <a class="nav-link" href="plan.html">Plans & Pricing</a>
+                <a class="nav-link" href="about.html">About</a>
+                <a class="nav-link" href="contact.html">Contact</a>
+            </nav>
+
+            <div class="auth">
+                <button id="open-login" class="btn btn-outline">Log In</button>
+                <button id="open-signup" class="btn btn-primary">Sign Up</button>
+            </div>
+        </div>
+    </header>
+    <main class="page">
+    <section class="explore">
+      <div class="container">
+        <header class="explore-header">
+          <h1 class="title">Explore roles</h1>
+          <p class="subtitle">Advance in your career with recognized credentials across levels. Choose from 60 roles.</p>
+        </header>
+
+        <!-- Filters -->
+        <div class="filters">
+          <div class="filters-left">
+            <!-- Level dropdown using native <details> for no-JS behaviour -->
+            <details class="level-dropdown" role="listbox" aria-label="Choose level">
+              <summary class="level-summary" aria-haspopup="true" aria-expanded="false">
+                Beginner
+              </summary>
+
+              <ul class="level-list" role="group" aria-label="level options">
+                <li class="level-item" tabindex="0" role="option">Beginner</li>
+                <li class="level-item" tabindex="0" role="option">Intermediate</li>
+                <li class="level-item" tabindex="0" role="option">Advanced</li>
+              </ul>
+            </details>
+
+            <!-- visual separator -->
+            <span class="divider" aria-hidden="true"></span>
+
+            <!-- Category pills -->
+            <nav class="category-pills" aria-label="Role categories">
+              <button class="pill active">All</button>
+              <button class="pill">Business</button>
+              <button class="pill">Sales & Marketing</button>
+              <button class="pill">Data Analytics</button>
+              <button class="pill">Data Science</button>
+              <button class="pill">Healthcare</button>
+            </nav>
+          </div>
+        </div>
+         <!-- Roles cards row -->
+    <section class="roles-section container">
+      <div class="roles-grid">
+        <!-- Card 1 -->
+        <article class="role-card">
+          <div class="card-media">
+            <!-- decorative green/blue shape behind the person -->
+            <svg class="hero-shape" viewBox="0 0 600 160" aria-hidden="true">
+              <path fill="#0E8E46" d="M0,120 C120,0 240,0 300,120 L0,120 Z"></path>
+              <path fill="#16C36A" d="M220,120 C340,0 460,0 600,120 L220,120 Z"></path>
+            </svg>
+            <img class="person" src="IMG_20250703_133037_687-removebg-preview.png" alt="Person for Data Scientist">
+          </div>
+
+          <div class="card-body">
+            <h3 class="role-title">Data Analyst</h3>
+            <p class="role-desc">
+              A Data Analyst collects, cleans, and interprets data to provide actionable insights. They use tools like Excel, SQL, and Tableau to analyze trends and help businesses make data-driven decisions.
+            </p>
+
+            <p class="role-like"><strong>If you like :</strong> Analyzing data to find insights, creating reports and visualizations, and working with spreadsheets and databases this role is for you.</p>
+
+            <div class="meta">
+              <div><strong>₹301,502</strong> median salary</div>
+              <div><strong>23,576</strong> jobs available</div>
+            </div>
+
+            <h4 class="credentials-title">Credentials</h4>
+            <ul class="creds">
+              <li><a href="#">IBM data analyst</a></li>
+              <li><a href="#">Meta data analyst</a></li>
+              <li><a href="#">+5 more</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Card 2 (highlighted with blue outline) -->
+        <article class="role-card active">
+          <div class="card-media">
+            <svg class="hero-shape" viewBox="0 0 600 160" aria-hidden="true">
+              <path fill="#0E8E46" d="M0,120 C120,0 240,0 300,120 L0,120 Z"></path>
+              <path fill="#16C36A" d="M220,120 C340,0 460,0 600,120 L220,120 Z"></path>
+            </svg>
+            <img class="person" src="IMG_20250703_132802_742-removebg-preview.png" alt="Person for Project Manager">
+          </div>
+
+          <div class="card-body">
+            <h3 class="role-title">Project Manager</h3>
+            <p class="role-desc">
+              A Project Manager plans, coordinates, and delivers projects on time and within budget. They manage resources, risks, and stakeholder communication to ensure successful outcomes.
+            </p>
+
+            <p class="role-like"><strong>If you like :</strong> Planning and executing projects, managing resources and timelines, and communicating with stakeholders this role is for you.</p>
+
+            <div class="meta">
+              <div><strong>₹301,502</strong> median salary</div>
+              <div><strong>23,576</strong> jobs available</div>
+            </div>
+
+            <h4 class="credentials-title">Credentials</h4>
+            <ul class="creds">
+              <li><a href="#">Google project management</a></li>
+              <li><a href="#">Microsoft project management</a></li>
+              <li><a href="#">+5 more</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="role-card">
+          <div class="card-media">
+            <svg class="hero-shape" viewBox="0 0 600 160" aria-hidden="true">
+              <path fill="#0E8E46" d="M0,120 C120,0 240,0 300,120 L0,120 Z"></path>
+              <path fill="#16C36A" d="M220,120 C340,0 460,0 600,120 L220,120 Z"></path>
+            </svg>
+            <img class="person" src="IMG_20250703_133115_002-removebg-preview.png" alt="Person for Graphic Designer">
+          </div>
+
+          <div class="card-body">
+            <h3 class="role-title">Graphic Designer</h3>
+            <p class="role-desc">
+              A Graphic Designer creates visual concepts to communicate ideas that inspire, inform, or captivate consumers. They use software like Adobe Illustrator and Photoshop to design web graphics.
+            </p>
+
+            <p class="role-like"><strong>If you like :</strong> Creating visually appealing designs, using advanced design software, and collaborating with other creatives this role is for you.</p>
+
+            <div class="meta">
+              <div><strong>₹301,502</strong> median salary</div>
+              <div><strong>23,576</strong> jobs available</div>
+            </div>
+
+            <h4 class="credentials-title">Credentials</h4>
+            <ul class="creds">
+              <li><a href="#">Adobe graphic designer</a></li>
+              <li><a href="#">Graphic design</a></li>
+              <li><a href="#">+5 more</a></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+</section>
+    <section class="roles-section container">
+      <div class="roles-grid">
+        <!-- Card 4 -->
+        <article class="role-card">
+          <div class="card-media">
+            <!-- decorative green/blue shape behind the person -->
+            <svg class="hero-shape" viewBox="0 0 600 160" aria-hidden="true">
+              <path fill="#0E8E46" d="M0,120 C120,0 240,0 300,120 L0,120 Z"></path>
+              <path fill="#16C36A" d="M220,120 C340,0 460,0 600,120 L220,120 Z"></path>
+            </svg>
+            <img class="person" src="IMG_20250703_132747_432-removebg-preview.png" alt="Person for Data Scientist">
+          </div>
+
+          <div class="card-body">
+            <h3 class="role-title">Data Scientist</h3>
+            <p class="role-desc">
+              A Data Scientist collects, cleans, and interprets data to provide actionable insights. They use tools like Excel, SQL, and Tableau to analyze trends and help businesses make data-driven decisions.
+            </p>
+
+            <p class="role-like"><strong>If you like :</strong> Analyzing data to find insights, creating reports and visualizations, and working with spreadsheets and databases this role is for you.</p>
+
+            <div class="meta">
+              <div><strong>₹301,502</strong> median salary</div>
+              <div><strong>23,576</strong> jobs available</div>
+            </div>
+
+            <h4 class="credentials-title">Credentials</h4>
+            <ul class="creds">
+              <li><a href="#">IBM data analyst</a></li>
+              <li><a href="#">Meta data analyst</a></li>
+              <li><a href="#">+5 more</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Card 5 (highlighted with blue outline) -->
+        <article class="role-card active">
+          <div class="card-media">
+            <svg class="hero-shape" viewBox="0 0 600 160" aria-hidden="true">
+              <path fill="#0E8E46" d="M0,120 C120,0 240,0 300,120 L0,120 Z"></path>
+              <path fill="#16C36A" d="M220,120 C340,0 460,0 600,120 L220,120 Z"></path>
+            </svg>
+            <img class="person" src="IMG_20250703_133052_549-removebg-preview.png" alt="Person for Project Manager">
+          </div>
+
+          <div class="card-body">
+            <h3 class="role-title">Digital Marketing Specialist</h3>
+            <p class="role-desc">
+              A Digital Marketing Specialist creates, coordinates, and delivers projects on time and within budget. They manage resources, risks, and stakeholder communication to ensure successful outcomes.
+            </p>
+
+            <p class="role-like"><strong>If you like :</strong> Planning and executing projects, managing resources and timelines, and communicating with stakeholders this role is for you.</p>
+
+            <div class="meta">
+              <div><strong>₹301,502</strong> median salary</div>
+              <div><strong>23,576</strong> jobs available</div>
+            </div>
+
+            <h4 class="credentials-title">Credentials</h4>
+            <ul class="creds">
+              <li><a href="#">Google project management</a></li>
+              <li><a href="#">Microsoft project management</a></li>
+              <li><a href="#">+5 more</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="role-card">
+          <div class="card-media">
+            <svg class="hero-shape" viewBox="0 0 600 160" aria-hidden="true">
+              <path fill="#0E8E46" d="M0,120 C120,0 240,0 300,120 L0,120 Z"></path>
+              <path fill="#16C36A" d="M220,120 C340,0 460,0 600,120 L220,120 Z"></path>
+            </svg>
+            <img class="person" src="IMG_20250703_133115_002-removebg-preview.png" alt="Person for Graphic Designer">
+          </div>
+
+          <div class="card-body">
+            <h3 class="role-title">Machine Learning Engineer</h3>
+            <p class="role-desc">
+              A Machine Learning Engineer creates visual concepts to communicate ideas that inspire, inform, or captivate consumers. They use software like Adobe Illustrator and Photoshop to design web graphics.
+            </p>
+
+            <p class="role-like"><strong>If you like :</strong> Creating visually appealing designs, using advanced design software, and collaborating with other creatives this role is for you.</p>
+
+            <div class="meta">
+              <div><strong>₹301,502</strong> median salary</div>
+              <div><strong>23,576</strong> jobs available</div>
+            </div>
+
+            <h4 class="credentials-title">Credentials</h4>
+            <ul class="creds">
+              <li><a href="#">Adobe graphic designer</a></li>
+              <li><a href="#">Graphic design</a></li>
+              <li><a href="#">+5 more</a></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <!-- Show more button -->
+      <div class="more-row">
+        <button class="btn show-more">Show More</button>
+      </div>
+    </section>
+
+
+    <!-- Green banner with choices -->
+    <section class="banner container">
+      <div class="banner-inner">
+        <h2>What brings you to webwave today?</h2>
+        <div class="banner-choices">
+          <button class="choice">Start my career</button>
+          <button class="choice active">Change my career</button>
+          <button class="choice">Grow in my current role</button>
+          <button class="choice">Explore topics outside of work</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Career resources -->
+    <section class="resources container">
+      <header class="resources-header">
+        <h2>Career resources</h2>
+
+        <nav class="resource-pills" aria-label="resource categories">
+          <button class="pill active">General</button>
+          <button class="pill">Skills</button>
+          <button class="pill">Career advice</button>
+          <button class="pill">Career path planning</button>
+        </nav>
+      </header>
+
+      <div class="resources-grid">
+        <article class="resource-card">
+          <h3>What Does a Data Analyst Do? Your 2025 Career Guide</h3>
+          <p>A data analyst gathers, cleans, and studies data sets to help solve problems. Here's how you can start on a path to become one.</p>
+          <time datetime="2025-05-31">May 31, 2025</time>
+        </article>
+
+        <article class="resource-card">
+          <h3>What Is a Project Manager? A Career Guide</h3>
+          <p>Discover the key skills, salary expectations, qualifications, and compelling reasons to pursue a dynamic and versatile career in project management.</p>
+          <time datetime="2025-05-31">May 31, 2025</time>
+        </article>
+
+        <article class="resource-card">
+          <h3>What Does a Web Developer Do?</h3>
+          <p>Learn more about web developers' critical role in the tech industry and how you can get started creating layouts and using web design software.</p>
+          <time datetime="2025-05-31">May 31, 2025</time>
+        </article>
+
+        <article class="resource-card">
+          <h3>What Does a UX Designer Do?</h3>
+          <p>Learn what user experience (UX) design entails, the essential skills needed, and the tasks of a UX designer. This article provides a comprehensive guide.</p>
+          <time datetime="2025-05-31">May 31, 2025</time>
+        </article>
+      </div>
+
+      <div class="more-row">
+        <button class="btn show-more alt">Show More</button>
+      </div>
+
+</section>
+  </main>
+   <!-- Footer -->
+        <footer class="site-footer">
+            <div class="container footer-grid">
+                <div class="footer-col">
+                    <h4>About</h4>
+                    <ul>
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact us</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Investors</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>In- Demand careers</h4>
+                    <ul>
+                        <li><a href="#">Data Scientist</a></li>
+                        <li><a href="#">Full Stack Web Developer</a></li>
+                        <li><a href="#">Cloud Engineer</a></li>
+                        <li><a href="#">Project Manager</a></li>
+                        <li><a href="#">Game Developer</a></li>
+                        <li><a href="#">See all Career Accelerators</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Subjects</h4>
+                    <ul>
+                        <li><a href="#">AI</a></li>
+                        <li><a href="#">Cloud computing</a></li>
+                        <li><a href="#">Code foundations</a></li>
+                        <li><a href="#">Computer science</a></li>
+                        <li><a href="#">Cybersecurity</a></li>
+                        <li><a href="#">Data analytics</a></li>
+                        <li><a href="#">Data science</a></li>
+                        <li><a href="#">Data visualization</a></li>
+                        <li><a href="#">Developer tools</a></li>
+                        <li><a href="#">DevOps</a></li>
+                        <li><a href="#">Game development</a></li>
+                        <li><a href="#">Web development</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Discover Webwave</h4>
+                    <ul>
+                        <li><a href="#">Get the app</a></li>
+                        <li><a href="#">Teach on webwave</a></li>
+                        <li><a href="#">Plans and Pricing</a></li>
+                        <li><a href="#">Affiliate</a></li>
+                        <li><a href="#">Help and Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Legal & Accessibility</h4>
+                    <ul>
+                        <li><a href="#">Accessibility statement</a></li>
+                        <li><a href="#">Privacy policy</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                        <li><a href="#">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+
+    
+</body>
+</html>

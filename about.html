@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Course Learning</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            color: #073947;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Header */
+        .site-header {
+            background: #fff;
+            border-bottom: 1px solid #d9e3e7;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 130px 1fr 420px 200px;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+        }
+
+        /* Brand */
+        .brand-mark {
+            width: 110px;
+            height: 28px;
+        }
+
+        /* Search */
+        .search-wrap {
+            display: flex;
+            align-items: center;
+        }
+
+        .search {
+            width: 100%;
+            max-width: 560px;
+            padding: 12px 18px;
+            border-radius: 26px;
+            border: 2px solid #d9d9d9;
+            outline: none;
+            font-size: 15px;
+            background: #fff;
+            box-shadow: none;
+        }
+
+        .search::placeholder {
+            color: #9aa6ad;
+        }
+
+        /* Navigation */
+        .main-nav {
+            display: flex;
+            gap: 16px;
+            justify-self: start;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: #0b4f78;
+            padding: 6px 6px;
+        }
+
+        /* Auth buttons */
+        .auth {
+            display: flex;
+            gap: 10px;
+            justify-self: end;
+            align-items: center;
+            margin-right: -70px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 10px 14px;
+            border-radius: 12px;
+        }
+
+        .btn-outline {
+            background: #0b6b4a;
+            border: 2px solid #0b6b4a;
+            color: white;
+        }
+
+        .btn-primary {
+            background: #0b6b4a;
+            color: white;
+        }
+        :root{
+  --green: #197b43;
+  --green-light: #25c46a;
+  --blue: #0e6aa6;
+  --text: #07121a;
+  --muted: #5f686d;
+  --container-max: 1200px;
+  --radius: 18px;
+  --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --font-strong: "Montserrat", "Poppins", sans-serif;
+}
+
+/* Reset & base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--font-sans);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.6;
+}
+
+/* utility container */
+.container{
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* HERO */
+.hero{
+  background: var(--green);
+  color: #fff;
+  padding: 64px 0 36px;
+  position: relative;
+  overflow: visible;
+}
+
+.hero-inner{
+  display:flex;
+  align-items:center;
+  gap: 40px;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.hero-left{
+  flex:1;
+  padding-right: 20px;
+}
+
+.hero-title{
+  font-family: var(--font-strong);
+  font-size: 34px;
+  margin: 0 0 12px;
+}
+
+.hero-sub{
+  margin: 0;
+  max-width: 680px;
+  color: rgba(255,255,255,0.95);
+  font-weight: 400;
+}
+
+/* right side decorative polygon and person */
+.hero-right{
+  width: 420px;
+  height: 320px;
+  position: relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.poly{
+  width: 420px;
+  height: 420px;
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  z-index: 1;
+}
+
+.person-wrap{
+  position: relative;
+  z-index: 2;
+  transform: translateX(24px);
+}
+
+.person-img{
+  width: 300px;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+  display:block;
+}
+
+/* black CTA overlapping the hero */
+.hero-cta{
+  position: relative;
+  display:flex;
+  justify-content:center;
+  margin-top: 18px;
+  /* negative margin to overlap slightly */
+  transform: translateY(-28px);
+}
+
+.cta{
+  display:inline-block;
+  background: #000;
+  color:#fff;
+  padding: 20px 48px;
+  font-weight:700;
+  border-radius: 4px;
+  text-decoration:none;
+  font-family: var(--font-strong);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* STORY / VIDEO */
+.story-case{
+  margin-top: 36px;
+  background: #0e6aa6;
+}
+
+.story-grid{
+  display:flex;
+  gap: 40px;
+  align-items:center;
+}
+
+.story-media{
+  flex: 1.1;
+  position: relative;
+}
+
+.video-thumb{
+  position: relative;
+  background: #0e6aa6;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.video-thumb img{
+  width:100%;
+  height: 100%;
+  display:block;
+  object-fit: cover;
+}
+
+/* play button overlay */
+.play{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* tiny nav under image */
+.nav{
+  margin-top: 12px;
+  display:flex;
+  gap: 10px;
+}
+
+.nav-btn{
+  background: transparent;
+  border: 2px solid rgba(255,255,255,0.12);
+  color: var(--text);
+  height: 36px;
+  width: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* story text */
+.story-text{
+  flex: 1;
+  padding: 18px;
+}
+
+.story-text h2{
+  margin:0 0 12px;
+  font-family: var(--font-strong);
+  font-size: 22px;
+  color: var(--blue);
+}
+
+.story-text .lead{
+  color: var(--text);
+  font-weight: 600;
+  max-width: 560px;
+}
+
+/* STATS PANEL */
+.stats-panel{
+  margin: 40px 0;
+  background: var(--green);
+  color: #fff;
+  padding: 48px 0;
+}
+
+.stats-inner{
+  text-align: center;
+  padding: 24px;
+}
+
+.stats-head{
+  font-family: var(--font-strong);
+  font-size: 22px;
+  margin-bottom: 24px;
+}
+
+/* grid of stats */
+.stats-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+  justify-items: center;
+  align-items: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.stat{
+  text-align:center;
+}
+
+.stat-num{
+  font-family: var(--font-strong);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.stat-label{
+  margin-top: 6px;
+  opacity: 0.95;
+}
+
+/* OUR STORY (text + stacked images) */
+.our-story{
+  padding: 56px 0;
+  background:#25c46a;
+}
+
+.story-wrap{
+  display:flex;
+  gap: 36px;
+  align-items: flex-start;
+}
+
+/* left text column */
+.story-left{
+  flex: 1.2;
+}
+
+.story-left h2{
+  margin-top: 0;
+  font-family: var(--font-strong);
+  font-size: 26px;
+}
+
+.story-left p{ margin: 18px 0; color: var(--text); }
+
+/* right stacked image layout */
+.story-right{
+  flex: 0.9;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.image-stack{
+  position: relative;
+  width: 420px;
+  height: 420px;
+}
+
+/* positioned images */
+.stack-img{
+  position: absolute;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  object-fit: cover;
+  display:block;
+}
+
+.stack-img.top{
+  width: 160px;
+  height: 160px;
+  top: 0;
+  right: 140px;
+}
+
+.stack-img.mid{
+  width: 220px;
+  height: 180px;
+  top: 110px;
+  right: -50px;
+}
+
+.stack-img.bot{
+  width: 160px;
+  height: 160px;
+  top: 260px;
+  left: 100px;
+}
+
+/* certified circle overlay */
+.certified{
+  position: absolute;
+  right: 84px;
+  top: 150px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+  font-family: var(--font-strong);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px){
+  .hero-inner{ flex-direction: column; align-items: flex-start; gap: 18px; }
+  .hero-right{ order: 2; width:100%; height:auto; display:flex; justify-content:flex-end; }
+  .person-img{ width:240px; height:300px; transform: none; }
+  .story-grid{ flex-direction: column; }
+  .stats-grid{ grid-template-columns: repeat(2, 1fr); }
+  .story-wrap{ flex-direction: column-reverse; }
+  .image-stack{ width:320px; height:320px; }
+}
+
+@media (max-width: 720px){
+  .container{ padding: 16px; }
+  .hero-title{ font-size: 24px; }
+  .cta{ padding: 12px 24px; font-size: 14px; }
+  .stats-grid{ grid-template-columns: 1fr; gap: 20px; }
+  .stack-img.top{ right: 80px; }
+  .certified{ right: 48px; top: 120px; width: 100px; height: 100px; font-size: 14px; }
+}
+    /* Footer styles */
+        .site-footer {
+            background: #0b6b4a;
+            color: #fff;
+            padding: 48px 0 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 32px;
+            align-items: start;
+        }
+
+        .footer-col h4 {
+            font-family: "Montserrat", "Poppins", sans-serif;
+            font-weight: 700;
+            margin: 0 0 18px;
+            font-size: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-col li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            color: #f6f6f6;
+            text-decoration: none;
+            font-weight: 600;
+            opacity: 0.95;
+            transition: opacity .15s ease;
+        }
+
+        .footer-col a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        /* Responsive footer */
+        @media (max-width: 1100px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .site-footer {
+                padding-bottom: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+     <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <svg class="brand-mark" viewBox="0 0 100 24" aria-hidden="true">
+                    <g fill="#1AA154">
+                        <circle cx="10" cy="12" r="8"></circle>
+                        <text x="28" y="17" font-family="Poppins, system-ui, sans-serif" font-weight="700"
+                            font-size="12" fill="#1AA154">webwave</text>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="search-wrap">
+                <input class="search" type="search" placeholder="Search courses" aria-label="Search courses">
+            </div>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="course.html">Courses</a>
+                <a class="nav-link" href="live.html">Live Learning</a>
+                <a class="nav-link" href="plan.html">Plans & Pricing</a>
+                <a class="nav-link" href="about.html">About</a>
+                <a class="nav-link" href="contact.html">Contact</a>
+            </nav>
+
+            <div class="auth">
+                <button id="open-login" class="btn btn-outline">Log In</button>
+                <button id="open-signup" class="btn btn-primary">Sign Up</button>
+            </div>
+        </div>
+    </header>
+      <!-- HERO / LEAD -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <h1 class="hero-title">Welcome to where possibilities begin</h1>
+        <p class="hero-sub">Skills are the key to unlocking potential. Whether you want to learn a new skill, train your teams, or share what you know with the world — you're in the right place.</p>
+      </div>
+
+      <!-- decorative polygon + person -->
+      <div class="hero-right">
+        <svg class="poly" viewBox="0 0 400 400" aria-hidden="true">
+          <polygon points="120,0 340,40 380,180 320,320 160,360 40,200" fill="#0e6aa6"/>
+        </svg>
+
+        <div class="person-wrap">
+          <img class="person-img" src="IMG_20250702_143953_614-removebg-preview.png" alt="Instructor portrait">
+        </div>
+      </div>
+    </div>
+
+    <!-- black CTA centered and overlapping -->
+    <div class="hero-cta">
+      <a class="cta" href="#">Check Our Latest Company News!</a>
+    </div>
+  </header>
+
+
+  <!-- VIDEO STORY / CASE STUDY -->
+  <section class="story-case">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-media">
+          <div class="video-thumb">
+            <img src="IMG_20250703_131534_682.jpg" alt="Case study video thumbnail">
+            <button class="play" aria-label="Play video">►</button>
+          </div>
+
+          <div class="nav">
+            <button class="nav-btn" aria-label="Previous">‹</button>
+            <button class="nav-btn" aria-label="Next">›</button>
+          </div>
+        </div>
+
+        <div class="story-text">
+          <h2>Where it takes a village</h2>
+          <p class="lead">When Angela switched careers from surgery to development she had no idea the impact she’d later have on millions of learners.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- STATISTICS PANEL -->
+  <section class="stats-panel">
+    <div class="stats-inner container">
+      <h3 class="stats-head">Creating impact around the world</h3>
+
+      <div class="stats-grid" role="list">
+        <div class="stat" role="listitem">
+          <div class="stat-num">79M+</div>
+          <div class="stat-label">Learners</div>
+        </div>
+
+        <div class="stat" role="listitem">
+          <div class="stat-num">85K</div>
+          <div class="stat-label">Instructors</div>
+        </div>
+
+        <div class="stat" role="listitem">
+          <div class="stat-num">250K</div>
+          <div class="stat-label">Courses</div>
+        </div>
+
+        <div class="stat" role="listitem">
+          <div class="stat-num">1.1B+</div>
+          <div class="stat-label">Course enrollments</div>
+        </div>
+
+        <div class="stat" role="listitem">
+          <div class="stat-num">17K+</div>
+          <div class="stat-label">Enterprise customers</div>
+        </div>
+
+        <div class="stat" role="listitem">
+          <div class="stat-num">75</div>
+          <div class="stat-label">Languages</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- OUR STORY -->
+  <section class="our-story">
+    <div class="container story-wrap">
+      <div class="story-left">
+        <h2>Our story</h2>
+
+        <p>
+          Coursera was founded by Daphne Koller and Andrew Ng in 2012 with a vision of providing life-transforming learning experiences to learners around the world. Today, Coursera is a global platform for online learning and career development that offers anyone, anywhere, access to online courses and degrees from leading universities and companies.
+        </p>
+
+        <p>
+          Coursera became a Delaware public benefit corporation in February 2021, which means that we have a legal duty not only to our shareholders, but to also make a positive impact on society more broadly. We also received B Corp certification in 2021, indicating that Coursera meets rigorous standards of social and environmental performance, accountability, and transparency.
+        </p>
+
+        <p class="muted">
+          175+ million learners and more than 6,200 campuses, businesses, and governments have come to Coursera to access world-class learning—anytime, anywhere.
+        </p>
+      </div>
+
+      <div class="story-right">
+        <div class="image-stack">
+          <img class="stack-img top" src="IMG_20250703_131516_779.jpg" alt="">
+          <img class="stack-img mid" src="IMG_20250703_131408_323.jpg" alt="">
+          <img class="stack-img bot" src="IMG_20250703_133052_549.jpg" alt="">
+         <div class="certified">Certified</div>
+        </div>
+      </div>
+    </div>
+  </section>
+   <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact us</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Investors</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>In- Demand careers</h4>
+                <ul>
+                    <li><a href="#">Data Scientist</a></li>
+                    <li><a href="#">Full Stack Web Developer</a></li>
+                    <li><a href="#">Cloud Engineer</a></li>
+                    <li><a href="#">Project Manager</a></li>
+                    <li><a href="#">Game Developer</a></li>
+                    <li><a href="#">See all Career Accelerators</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Subjects</h4>
+                <ul>
+                    <li><a href="#">AI</a></li>
+                    <li><a href="#">Cloud computing</a></li>
+                    <li><a href="#">Code foundations</a></li>
+                    <li><a href="#">Computer science</a></li>
+                    <li><a href="#">Cybersecurity</a></li>
+                    <li><a href="#">Data analytics</a></li>
+                    <li><a href="#">Data science</a></li>
+                    <li><a href="#">Data visualization</a></li>
+                    <li><a href="#">Developer tools</a></li>
+                    <li><a href="#">DevOps</a></li>
+                    <li><a href="#">Game development</a></li>
+                    <li><a href="#">Web development</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Discover Webwave</h4>
+                <ul>
+                    <li><a href="#">Get the app</a></li>
+                    <li><a href="#">Teach on webwave</a></li>
+                    <li><a href="#">Plans and Pricing</a></li>
+                    <li><a href="#">Affiliate</a></li>
+                    <li><a href="#">Help and Support</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Legal & Accessibility</h4>
+                <ul>
+                    <li><a href="#">Accessibility statement</a></li>
+                    <li><a href="#">Privacy policy</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                    <li><a href="#">Terms</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    
+</body>
+</html>

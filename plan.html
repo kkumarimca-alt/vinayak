@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Course Learning</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            color: #073947;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Header */
+        .site-header {
+            background: #fff;
+            border-bottom: 1px solid #d9e3e7;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 130px 1fr 420px 200px;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+        }
+
+        /* Brand */
+        .brand-mark {
+            width: 110px;
+            height: 28px;
+        }
+
+        /* Search */
+        .search-wrap {
+            display: flex;
+            align-items: center;
+        }
+
+        .search {
+            width: 100%;
+            max-width: 560px;
+            padding: 12px 18px;
+            border-radius: 26px;
+            border: 2px solid #d9d9d9;
+            outline: none;
+            font-size: 15px;
+            background: #fff;
+            box-shadow: none;
+        }
+
+        .search::placeholder {
+            color: #9aa6ad;
+        }
+
+        /* Navigation */
+        .main-nav {
+            display: flex;
+            gap: 16px;
+            justify-self: start;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: #0b4f78;
+            padding: 6px 6px;
+        }
+
+        /* Auth buttons */
+        .auth {
+            display: flex;
+            gap: 10px;
+            justify-self: end;
+            align-items: center;
+            margin-right: -70px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 10px 14px;
+            border-radius: 12px;
+        }
+
+        .btn-outline {
+            background: #0b6b4a;
+            border: 2px solid #0b6b4a;
+            color: white;
+        }
+
+        .btn-primary {
+            background: #0b6b4a;
+            color: white;
+        }
+
+        :root {
+            --container-max: 1200px;
+
+            --blue: #0d6aa8;
+            --deep-blue: #0b5f95;
+            --green: #197b43;
+            --soft-green: #25c46a;
+            --muted: #8f9598;
+            --text: #0b1a21;
+            --card-border: rgba(0, 0, 0, 0.12);
+            --card-radius: 14px;
+            --large-radius: 22px;
+            --shadow: 0 8px 26px rgba(12, 18, 20, 0.06);
+            --gap: 28px;
+
+            --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            --font-strong: "Montserrat", "Poppins", sans-serif;
+        }
+
+        /* Base reset */
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            color: var(--text);
+            background: #fff;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.6;
+        }
+
+        /* container */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 36px 36px;
+        }
+
+        /* section heads */
+        .section-head {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .section-head h2 {
+            font-family: var(--font-strong);
+            font-size: 28px;
+            margin: 2px 0;
+        }
+
+        .section-head .lead {
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        /* PLANS GRID */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--gap);
+            align-items: start;
+            margin-top: 14px;
+        }
+
+        /* plan card */
+        .plan-card {
+            background: #fff;
+            border-radius: var(--card-radius);
+            border: 1px solid var(--card-border);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 520px;
+            box-shadow: var(--shadow);
+        }
+
+        /* top blue header */
+        .plan-top {
+            background: var(--blue);
+            color: #fff;
+            padding: 26px 22px;
+            border-bottom: 6px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .plan-top h3 {
+            margin: 0;
+            font-family: var(--font-strong);
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.15;
+        }
+
+        .plan-top h3 .small {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .plan-sub {
+            margin-top: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+        }
+
+        /* body */
+        .plan-body {
+            padding: 26px 26px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            flex: 1;
+        }
+
+        .price {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .billing {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        /* wide button */
+        .btn {
+            border: none;
+            cursor: pointer;
+            padding: 14px 22px;
+            border-radius: 12px;
+            font-weight: 700;
+            background: var(--green);
+            color: #fff;
+            font-size: 16px;
+            box-shadow: 0 8px 18px rgba(25, 123, 67, 0.12);
+        }
+
+        .btn.wide {
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        /* benefits list with check style */
+        .benefits {
+            list-style: none;
+            padding: 0;
+            margin: 8px 0 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .benefits li {
+            position: relative;
+            padding-left: 34px;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* check circle */
+        .benefits li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid var(--green);
+            background: #fff;
+            display: inline-block;
+            box-sizing: border-box;
+        }
+
+        /* small inner check (using pseudo element) */
+        .benefits li::after {
+            content: "✓";
+            position: absolute;
+            left: 4px;
+            top: 0px;
+            font-size: 14px;
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        /* TRUSTED SECTION */
+        .trusted {
+            margin: 38px 0;
+        }
+
+        .trusted-inner {
+            background: var(--green);
+            color: #fff;
+            padding: 26px;
+            border-radius: var(--large-radius);
+            text-align: center;
+        }
+
+        .trusted-title {
+            margin: 6px 0 18px;
+            font-family: var(--font-strong);
+            font-size: 20px;
+        }
+
+        /* logos row */
+        .logos {
+            display: flex;
+            gap: 28px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            background: #e6e6e6;
+            padding: 18px;
+            border-radius: 6px;
+            width: 220px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials {
+            margin: 48px 0;
+            background:var(--soft-green);
+            padding-bottom: 6px;
+            margin-left: 160px;
+        }
+
+        .section-heading {
+            font-family: var(--font-strong);
+            font-size: 26px;
+            margin: 10px 0 18px;
+            color: var(--text);
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .test-card {
+            background: #fff;
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+            padding: 22px;
+            position: relative;
+            min-height: 240px;
+        }
+
+        /* avatar circle left */
+        .test-card .avatar {
+            width: 52px;
+            height: 52px;
+            background: var(--green);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            float: left;
+            margin-right: 12px;
+        }
+
+        /* name and text */
+        .test-name {
+            font-size: 18px;
+            margin: 6px 0 8px;
+            font-weight: 600;
+        }
+
+        .test-text {
+            color: #2b2b2b;
+            font-weight: 300;
+            line-height: 1.7;
+            margin-left: 4px;
+        }
+
+        .test-link {
+            color: #1e73be;
+            display: inline-block;
+            margin-top: 12px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* FAQ */
+        .faq {
+            margin: 48px 0 96px;
+        }
+
+        .section-heading.centered {
+            text-align: center;
+        }
+
+        .faq-list {
+            max-width: 980px;
+            margin: 18px auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-left: 160px;
+        }
+
+        /* details style to look like rounded boxes */
+        .faq-item {
+            background: #f1f2f3;
+            border-radius: 18px;
+            padding: 18px 20px;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .faq-item summary {
+            list-style: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .faq-item[open] {
+            background: #eee;
+        }
+
+        .faq-a {
+            margin-top: 12px;
+            color: #333;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        /* small helpers */
+        .icon {
+            font-size: 20px;
+            display: inline-block;
+            transform: translateY(2px);
+        }
+
+        /* Responsive rules */
+        @media (max-width: 1100px) {
+            .plans-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .test-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .logos {
+                gap: 18px;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .container {
+                padding: 20px;
+            }
+
+            .plans-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .test-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .logos {
+                justify-content: space-around;
+            }
+
+            .trusted-inner {
+                padding: 18px;
+            }
+
+            .benefits li {
+                padding-left: 30px;
+            }
+        }
+
+        /* Accessibility focus states */
+        .btn:focus,
+        .plan-card:focus-within,
+        .faq-item summary:focus {
+            outline: 4px solid rgba(25, 123, 67, 0.12);
+            outline-offset: 4px;
+            border-radius: 8px;
+        }
+        
+        /* Footer styles */
+        .site-footer {
+            background: #0b6b4a;
+            color: #fff;
+            padding: 48px 0 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 32px;
+            align-items: start;
+        }
+
+        .footer-col h4 {
+            font-family: "Montserrat", "Poppins", sans-serif;
+            font-weight: 700;
+            margin: 0 0 18px;
+            font-size: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-col li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            color: #f6f6f6;
+            text-decoration: none;
+            font-weight: 600;
+            opacity: 0.95;
+            transition: opacity .15s ease;
+        }
+
+        .footer-col a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        /* Responsive footer */
+        @media (max-width: 1100px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .site-footer {
+                padding-bottom: 40px;
+            }
+        }
+ 
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <svg class="brand-mark" viewBox="0 0 100 24" aria-hidden="true">
+                    <g fill="#1AA154">
+                        <circle cx="10" cy="12" r="8"></circle>
+                        <text x="28" y="17" font-family="Poppins, system-ui, sans-serif" font-weight="700"
+                            font-size="12" fill="#1AA154">webwave</text>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="search-wrap">
+                <input class="search" type="search" placeholder="Search courses" aria-label="Search courses">
+            </div>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="course.html">Courses</a>
+                <a class="nav-link" href="live.html">Live Learning</a>
+                <a class="nav-link" href="plan.html">Plans & Pricing</a>
+                <a class="nav-link" href="about.html">About</a>
+                <a class="nav-link" href="contact.html">Contact</a>
+            </nav>
+
+            <div class="auth">
+                <button id="open-login" class="btn btn-outline">Log In</button>
+                <button id="open-signup" class="btn btn-primary">Sign Up</button>
+            </div>
+        </div>
+    </header>
+    <main>
+
+        <!-- Pricing / Plans -->
+        <section class="plans container">
+            <header class="section-head">
+                <h2>Choose a plan for success</h2>
+                <p class="lead">Don't want to buy courses one by one? Pick a plan to help you, your team, or your
+                    organization achieve outcomes faster.</p>
+            </header>
+
+            <div class="plans-grid">
+                <!-- Personal -->
+                <article class="plan-card">
+                    <div class="plan-top">
+                        <h3>Personal Plan<span class="small">For you</span></h3>
+                        <div class="plan-sub"><span class="icon">👤</span> Individuals</div>
+                    </div>
+
+                    <div class="plan-body">
+                        <p class="price">Starting at ₹500 per month</p>
+                        <p class="billing">Billed monthly or annually. Cancel anytime.</p>
+
+                        <button class="btn primary wide">Start Subscription</button>
+
+                        <ul class="benefits">
+                            <li>Access to 26,000+ top courses</li>
+                            <li>Certification prep</li>
+                            <li>Goal-focused recommendations</li>
+                            <li>AI-powered coding exercises</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Team -->
+                <article class="plan-card">
+                    <div class="plan-top">
+                        <h3>Team Plan<span class="small">For your team</span></h3>
+                        <div class="plan-sub"><span class="icon">👥</span> 2 to 20 People</div>
+                    </div>
+
+                    <div class="plan-body">
+                        <p class="price">₹2,000 a month per user</p>
+                        <p class="billing">Billed annually. Cancel anytime.</p>
+
+                        <button class="btn primary wide">Start Subscription</button>
+
+                        <ul class="benefits">
+                            <li>Access to 13,000+ top courses</li>
+                            <li>Certification prep</li>
+                            <li>Goal-focused recommendations</li>
+                            <li>AI-powered coding exercises</li>
+                            <li>Analytics and adoption reports</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Enterprise -->
+                <article class="plan-card">
+                    <div class="plan-top">
+                        <h3>Enterprise Plan<span class="small">For your whole organization</span></h3>
+                        <div class="plan-sub"><span class="icon">🏢</span> More than 20 People</div>
+                    </div>
+
+                    <div class="plan-body">
+                        <p class="price">Contact sales for pricing.</p>
+
+                        <button class="btn primary wide">Request a Demo</button>
+
+                        <ul class="benefits">
+                            <li>Access to 30,000+ top courses</li>
+                            <li>Certification prep</li>
+                            <li>Goal-focused recommendations</li>
+                            <li>AI-powered coding exercises</li>
+                            <li>Advanced analytics and insights</li>
+                            <li>Dedicated customer success team</li>
+                            <li>International course collection featuring 15 languages</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Trusted By -->
+        <section class="trusted">
+            <div class="trusted-inner container">
+                <h3 class="trusted-title">Trusted by over 16,000 companies and millions of learners around the world
+                </h3>
+
+                <div class="logos">
+                    <div class="logo"><img src="image 2.png" alt="Samsung logo"></div>
+                    <div class="logo"><img src="image 1.png" alt="Cisco logo"></div>
+                    <div class="logo"><img src="image 3.png" alt="Ericsson logo"></div>
+                    <div class="logo"><img src="image 4.png" alt="P&G logo"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials container">
+            <h2 class="section-heading">See what others are achieving through learning</h2>
+
+            <div class="test-grid">
+                <article class="test-card">
+                    <div class="avatar">DS</div>
+                    <h4 class="test-name">Diksha</h4>
+                    <p class="test-text">Because of this course I was able to clear my two interviews... Thanks for
+                        making such wonderful content.</p>
+                    <a class="test-link" href="#">View this java course ›</a>
+                </article>
+
+                <article class="test-card">
+                    <div class="avatar">S</div>
+                    <h4 class="test-name">Sneka</h4>
+                    <p class="test-text">I would highly recommend this Web Development Bootcamp to anyone interested in
+                        pursuing a career in web development.</p>
+                    <a class="test-link" href="#">View this web development ›</a>
+                </article>
+
+                <article class="test-card">
+                    <div class="avatar">AK</div>
+                    <h4 class="test-name">Arunkumar</h4>
+                    <p class="test-text">Today, I am a software developer, and I credit a significant part of my success
+                        to the solid foundation laid by this course.</p>
+                    <a class="test-link" href="#">View this Java course ›</a>
+                </article>
+
+                <article class="test-card">
+                    <div class="avatar">S</div>
+                    <h4 class="test-name">Suriya</h4>
+                    <p class="test-text">This has helped me so much in my career...I joined as a frontend engineer and
+                        eventually transitioned to full stack engineer.</p>
+                    <a class="test-link" href="#">View this full stack devel... ›</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq container">
+            <h2 class="section-heading centered">Frequently asked question</h2>
+
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary class="faq-q">How are courses selected for the plans?</summary>
+                    <div class="faq-a">
+                        Each course included in our plans is curated from the 250,000+ courses in our overall catalog.
+                        Our content experts use insights from learners to identify top-rated, relevant courses on the
+                        most sought-after professional topics as well as a selection of personal development topics.
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-q">How is personal plan different from buying a course?</summary>
+                    <div class="faq-a">
+                        With Personal Plan, your learning opportunities are endless. You’ll gain monthly access to
+                        top-rated courses, coding exercises, and practice tests in many categories. If you buy courses
+                        one at a time, you’ll get lifetime access to those courses only.
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-q">What languages does enterprise plan have content for?</summary>
+                    <div class="faq-a">
+                        Enterprise Plan includes an international collection of original-language content in many
+                        languages, including English, Spanish, Portuguese, French, Italian, German, Hindi, Korean,
+                        Japanese, and more.
+                    </div>
+                </details>
+            </div>
+        </section>
+
+    </main>
+
+     <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact us</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Investors</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>In- Demand careers</h4>
+                <ul>
+                    <li><a href="#">Data Scientist</a></li>
+                    <li><a href="#">Full Stack Web Developer</a></li>
+                    <li><a href="#">Cloud Engineer</a></li>
+                    <li><a href="#">Project Manager</a></li>
+                    <li><a href="#">Game Developer</a></li>
+                    <li><a href="#">See all Career Accelerators</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Subjects</h4>
+                <ul>
+                    <li><a href="#">AI</a></li>
+                    <li><a href="#">Cloud computing</a></li>
+                    <li><a href="#">Code foundations</a></li>
+                    <li><a href="#">Computer science</a></li>
+                    <li><a href="#">Cybersecurity</a></li>
+                    <li><a href="#">Data analytics</a></li>
+                    <li><a href="#">Data science</a></li>
+                    <li><a href="#">Data visualization</a></li>
+                    <li><a href="#">Developer tools</a></li>
+                    <li><a href="#">DevOps</a></li>
+                    <li><a href="#">Game development</a></li>
+                    <li><a href="#">Web development</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Discover Webwave</h4>
+                <ul>
+                    <li><a href="#">Get the app</a></li>
+                    <li><a href="#">Teach on webwave</a></li>
+                    <li><a href="#">Plans and Pricing</a></li>
+                    <li><a href="#">Affiliate</a></li>
+                    <li><a href="#">Help and Support</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Legal & Accessibility</h4>
+                <ul>
+                    <li><a href="#">Accessibility statement</a></li>
+                    <li><a href="#">Privacy policy</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                    <li><a href="#">Terms</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+
+</body>
+
+</html>
